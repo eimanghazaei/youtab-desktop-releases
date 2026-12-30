@@ -1,0 +1,51 @@
+name: Distribution integrity
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+  release:
+    types: [published]
+permissions:
+  contents: read
+jobs:
+  policy:
+    if: github.actor == 'eimanghazaei'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check distribution boundary and published asset digests
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib, json, os, re, urllib.request
+          repo = os.environ["GITHUB_REPOSITORY"]
+          def api(path):
+              req = urllib.request.Request("https://api.github.com/repos/" + repo + path,
+                  headers={"Authorization": "Bearer " + os.environ["GH_TOKEN"]})
+              with urllib.request.urlopen(req, timeout=30) as reply:
+                  return json.load(reply)
+          if api("")["pull_request_creation_policy"] != "collaborators_only":
+              raise SystemExit("Unexpected pull request policy")
+          tree = api("/git/trees/" + os.environ["GITHUB_SHA"] + "?recursive=1")
+          if tree["truncated"] or any(x["type"] != "tree" and x["path"] not in
+              {"README.md", ".github/workflows/distribution.yml"} for x in tree["tree"]):
+              raise SystemExit("Unexpected repository content")
+          if os.environ["GITHUB_EVENT_NAME"] == "release":
+              with open(os.environ["GITHUB_EVENT_PATH"]) as fh:
+                  release = json.load(fh)["release"]
+              assets = release["assets"]
+              for suffix in (".exe", ".dmg"):
+                  if not any(a["name"].endswith(suffix) for a in assets):
+                      raise SystemExit("Missing platform installer")
+              for a in assets:
+                  if not a["size"] or not re.fullmatch("sha256:[a-f0-9]{64}", a.get("digest") or ""):
+                      raise SystemExit("Missing asset integrity metadata")
+                  digest = hashlib.sha256()
+                  with urllib.request.urlopen(a["browser_download_url"], timeout=120) as stream:
+                      for block in iter(lambda: stream.read(1048576), b""):
+                          digest.update(block)
+                  if "sha256:" + digest.hexdigest() != a["digest"]:
+                      raise SystemExit("Digest mismatch")
+          PY
