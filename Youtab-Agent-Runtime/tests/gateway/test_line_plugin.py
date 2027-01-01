@@ -507,3 +507,25 @@ class TestMediaPublicUrlGuard:
         assert not result.success
         assert "LINE_PUBLIC_URL" in (result.error or "")
 
+
+
+def test_line_media_uses_fixed_origin_and_refuses_redirects(monkeypatch):
+    import httpx
+
+    seen = []
+    def handle(request):
+        seen.append(str(request.url))
+        if len(seen) == 1:
+            return httpx.Response(200, content=b"media")
+        return httpx.Response(302, headers={"Location": "https://example.invalid/"})
+
+    client = httpx.AsyncClient
+    monkeypatch.setattr(httpx, "AsyncClient", lambda **kw: client(transport=httpx.MockTransport(handle), **kw))
+    line = _line._LineClient("test")
+    for value in ("..", "a/b", "one?x", "abc#fragment", "%2F", ""):
+        with pytest.raises(ValueError):
+            asyncio.run(line.fetch_content(value))
+    assert asyncio.run(line.fetch_content("123")) == b"media"
+    with pytest.raises(RuntimeError, match="302"):
+        asyncio.run(line.fetch_content("456"))
+    assert seen == [f"https://api-data.line.me/v2/bot/message/{i}/content" for i in ("123", "456")]

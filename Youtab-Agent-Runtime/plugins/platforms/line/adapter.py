@@ -533,22 +533,19 @@ class _LineClient:
 
     async def fetch_content(self, message_id: str) -> bytes:
         """Download an inbound media message's binary content."""
-        import aiohttp
-        # A webhook supplies one ID, never a path or a redirect destination.
+        import httpx
+
+        # The webhook supplies one ID. Only the fixed LINE origin receives the token.
         segment = re.fullmatch(r"[A-Za-z0-9_-]{1,128}", message_id)
         if not segment:
             raise ValueError("Invalid LINE message ID")
-        from yarl import URL
-
-        # The URL library appends each component below the fixed LINE origin.
-        base = URL(LINE_CONTENT_BASE)
-        url = base.with_path(f"{base.path}/{segment.group()}/content")
-        timeout = aiohttp.ClientTimeout(total=30.0)
-        async with aiohttp.ClientSession(timeout=timeout, trust_env=False) as session:
-            async with session.get(url, allow_redirects=False, headers={"Authorization": f"Bearer {self._token}"}) as resp:
-                if not 200 <= resp.status < 300:
-                    raise RuntimeError(f"LINE content {resp.status}")
-                return await resp.read()
+        base = httpx.URL(LINE_CONTENT_BASE)
+        target = base.copy_with(path=f"{base.path}/{segment.group()}/content")
+        async with httpx.AsyncClient(timeout=30, trust_env=False, follow_redirects=False) as client:
+            async with client.stream("GET", target, headers={"Authorization": f"Bearer {self._token}"}) as resp:
+                if not resp.is_success:
+                    raise RuntimeError(f"LINE content {resp.status_code}")
+                return await resp.aread()
 
     async def get_bot_user_id(self) -> Optional[str]:
         """Fetch this channel's own userId so we can filter self-messages."""
