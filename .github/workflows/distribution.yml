@@ -31,7 +31,7 @@ jobs:
           if os.environ["GITHUB_REF"] != "refs/heads/source/desktop-0.22.12":
               raise SystemExit("Source snapshot cannot publish releases")
           tree = api("/git/trees/" + os.environ["GITHUB_SHA"])
-          expected = {'simorgh-provider': 'cfb05b69db1589adf27a15db38744b3f505ce19c', 'Youtab-Agent-Runtime': 'aa3e993324e0cfc6d672f88d5e25fba4e846c5d2', 'youtab-ai-os': 'bf7d48a352b63ce3f09229c65617414f87785ec1'}
+          expected = {'simorgh-provider': '2cc0931983d80647dcbc82b5518a9d5baa18853c', 'Youtab-Agent-Runtime': 'd1f0068f0d6a08d3319f633782487f7dd4b1366c', 'youtab-ai-os': 'bf7d48a352b63ce3f09229c65617414f87785ec1'}
           if tree["truncated"] or {x["path"] for x in tree["tree"]} != set(expected) | {"README.md", ".github"}:
               raise SystemExit("Unexpected source snapshot layout")
           for item in tree["tree"]:

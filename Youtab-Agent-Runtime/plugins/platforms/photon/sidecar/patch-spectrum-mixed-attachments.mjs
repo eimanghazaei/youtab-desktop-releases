@@ -15,6 +15,7 @@
 // `const ... = async` declarations; the anchors below match that exactly and
 // fail loudly if a future spectrum-ts reshapes the mapper.
 import fs from "node:fs";
+import { createHash } from "node:crypto";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
@@ -162,12 +163,31 @@ export function patchSpectrumTs(root = scriptDir()) {
   throw new Error("could not find @spectrum-ts/imessage iMessage inbound chunk to patch");
 }
 
+// Cheerio 1.2 still expects the old isTag export. Keep the patched DOM
+// algorithms and expose the predicate from their own domhandler dependency.
+// Refuse to modify a different package revision or a redirected file.
+function restoreSelectorPredicate(root) {
+  const entry = path.join(root, "node_modules", "domutils", "dist", "index.js");
+  if (!fs.existsSync(entry)) return; // Spectrum-only installs have no HTML parser.
+  if (fs.realpathSync(entry) !== path.join(fs.realpathSync(root), "node_modules", "domutils", "dist", "index.js") ||
+      fs.statSync(entry).nlink !== 1) throw new Error("Unsafe domutils entry");
+  const source = fs.readFileSync(entry, "utf8");
+  const line = '\nexport { isTag } from "domhandler";\n';
+  const original = source.endsWith(line) ? source.slice(0, -line.length) : source;
+  if (createHash("sha256").update(original).digest("hex") !==
+      "8833c2c735d646f1e60989bad8a9fb7fcfc482bafd0333a44b19763b112bc8fa") {
+    throw new Error("Review selector compatibility before changing domutils");
+  }
+  if (source === original) fs.writeFileSync(entry, original + line);
+}
+
 const _invokedDirectly =
   process.argv[1] &&
   import.meta.url === pathToFileURL(process.argv[1]).href;
 if (_invokedDirectly) {
   try {
     const root = process.argv[2] ? path.resolve(process.argv[2]) : scriptDir();
+    restoreSelectorPredicate(root);
     const result = patchSpectrumTs(root);
     const action = result.patched ? "patched" : "ok";
     console.error(`photon-sidecar: spectrum mixed attachment patch ${action}: ${result.file}`);

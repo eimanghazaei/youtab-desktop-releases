@@ -7,7 +7,7 @@ name = "youtab-simorgh-provider"
 version = "0.2.0"
 description = "Thin portable transports for the existing canonical Simorgh Brain"
 requires-python = ">=3.11,<3.14"
-dependencies = ["mcp==1.28.1", "httpx==0.28.1", "fastapi==0.142.2", "uvicorn==0.54.0"]
+dependencies = ["mcp==1.30.0", "httpx==0.28.1", "fastapi==0.142.2", "uvicorn==0.54.0"]
 
 [project.scripts]
 simorgh-provider = "simorgh_provider.__main__:main"
