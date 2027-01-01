@@ -534,11 +534,15 @@ class _LineClient:
     async def fetch_content(self, message_id: str) -> bytes:
         """Download an inbound media message's binary content."""
         import aiohttp
-        url = LINE_CONTENT_URL_FMT.format(message_id=message_id)
+        # A webhook supplies one ID, never a path or a redirect destination.
+        segment = re.fullmatch(r"[A-Za-z0-9_-]{1,128}", message_id)
+        if not segment:
+            raise ValueError("Invalid LINE message ID")
+        url = LINE_CONTENT_URL_FMT.format(message_id=_urlquote(segment.group(), safe=""))
         timeout = aiohttp.ClientTimeout(total=30.0)
-        async with aiohttp.ClientSession(timeout=timeout, trust_env=True) as session:
-            async with session.get(url, headers={"Authorization": f"Bearer {self._token}"}) as resp:
-                if resp.status >= 400:
+        async with aiohttp.ClientSession(timeout=timeout, trust_env=False) as session:
+            async with session.get(url, allow_redirects=False, headers={"Authorization": f"Bearer {self._token}"}) as resp:
+                if not 200 <= resp.status < 300:
                     raise RuntimeError(f"LINE content {resp.status}")
                 return await resp.read()
 
@@ -1190,8 +1194,8 @@ class LineAdapter(BasePlatformAdapter):
             try:
                 await self._client.reply(token, messages)
                 return SendResult(success=True, message_id=token)
-            except Exception as exc:
-                logger.info("LINE: reply token rejected (%s); falling back to push", exc)
+            except Exception:
+                logger.info("LINE reply failed, trying push")
                 # fall through to push
 
         try:
@@ -1517,8 +1521,8 @@ class LineAdapter(BasePlatformAdapter):
         if used_reply:
             try:
                 await self._client.reply(token, first_batch)
-            except Exception as exc:
-                logger.info("LINE: reply token rejected (%s); falling back to push", exc)
+            except Exception:
+                logger.info("LINE reply failed, trying push")
                 try:
                     await self._client.push(chat_id, first_batch)
                 except Exception as exc2:

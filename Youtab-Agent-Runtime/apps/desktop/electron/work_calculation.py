@@ -9,6 +9,20 @@ import sys
 import uuid
 
 
+def _missing_input(source):
+    """Explain a closed local boundary without selecting a tool or inventing data."""
+    text = source.casefold()
+    if re.search(r"\b(?:ignore|override|disregard|system)\b|نادیده بگیر|negeer", text):
+        return "work_conflicting_instructions"
+    if re.search(r"\b(?:browser|web|internet|weather|weer)\b|مرورگر|اینترنت", text):
+        return "work_local_only"
+    if re.search(r"\b(?:database|sql|databank)\b|پایگاه داده|دیتابیس", text):
+        return "work_database_required"
+    if re.search(r"\b(?:predict\w*|forecast\w*|voorspel\w*|prognose)\b|پیش.بینی", text):
+        return "work_history_required"
+    return "work_invalid_expression"
+
+
 async def run(source, profile, attachment=None):
     from app.brain import BrainRequest, Principal, get_brain
     from app.brain.ledger_hashchain import verify_hash_chain_rows
@@ -19,19 +33,25 @@ async def run(source, profile, attachment=None):
 
     if not isinstance(source, str) or not 0 < len(source) <= 4096:
         return {"error": "invalid"}
-    if attachment is None:
-        try:
-            answer = calculate(source)
-        except (ValueError, ArithmeticError):
-            return {"error": "invalid"}
-        if not answer:
-            return {"error": "invalid"}
+    # The canonical parser and Brain must both verify the original request.
+    explain = bool(re.match(r"^(?:explain|leg uit|توضیح بده)\s+", source, flags=re.I))
     Base.metadata.create_all(engine, tables=[BrainRun.__table__, BrainTraceEventRow.__table__])
     principal = Principal(tenant_id="local-desktop", user_id=profile, surface="work")
     turn = get_brain().begin(BrainRequest(request_id=uuid.uuid4().hex, principal=principal, utterance=source))
     async with turn.guarded_setup():
         await turn.prepare(recall_memory=False)
         if attachment is None:
+            try:
+                answer = calculate(source)
+            except (ValueError, ArithmeticError):
+                answer = None
+            if not answer:
+                from app.brain.contracts import FailureKind
+                issue = _missing_input(source)
+                await turn.refuse(FailureKind.REQUEST_REJECTED, issue)
+                if not turn.is_durably_closed:
+                    raise ValueError("unverified refusal")
+                return {"issue": issue}
             turn.note_code_verified(capability=calculation_provenance(source)[0], response=answer)
         else:
             try:
@@ -118,7 +138,7 @@ async def run(source, profile, attachment=None):
             rows = verified_operations(expr, answer)
     except (ValueError, TypeError, ArithmeticError):
         pass
-    return {"receipt": receipt, "rows": rows}
+    return {"receipt": receipt, "rows": rows, "explain": explain}
 
 
 if __name__ == "__main__":

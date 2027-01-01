@@ -336,3 +336,13 @@ def test_unmapped_engine_422_still_reads_as_invalid_request():
     finally:
         asyncio.run(client.aclose())
     assert ei.value.code == "invalid_request"
+
+
+def test_runtime_segments_reject_paths_before_signing():
+    import pytest
+    from app.agents.runtime_connector import AgentRuntimeError, _runtime_segment
+
+    assert _runtime_segment("run_01-abc") == "run_01-abc"
+    for value in ("", "..", "a/b", "abc?x", "abc#x", "%2f", "a\n", None):
+        with pytest.raises(AgentRuntimeError):
+            _runtime_segment(value)

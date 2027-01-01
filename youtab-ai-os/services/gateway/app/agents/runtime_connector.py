@@ -51,6 +51,17 @@ _NONCE_HEADER = "X-Youtab-Runtime-Nonce"
 _API_PREFIX = "/api/runtime/v1"
 
 
+def _runtime_segment(value: object) -> str:
+    """Sign and send exactly one canonical run or artifact identifier."""
+    import re
+    from urllib.parse import quote
+
+    token = re.fullmatch(r"[A-Za-z0-9_-]{1,256}", str(value)) if value is not None else None
+    if not token:
+        raise AgentRuntimeError("invalid_identifier", "Invalid runtime identifier", 400)
+    return quote(token.group(), safe="")
+
+
 class AgentRuntimeError(Exception):
     """A connector-level failure translated to a stable product error class.
 
@@ -294,6 +305,7 @@ class AgentRuntimeConnector:
                 method,
                 url,
                 headers=headers,
+                follow_redirects=False,
                 params=dict(params) if params else None,
                 content=body_bytes if json_body is not None else None,
             )
@@ -412,7 +424,7 @@ class AgentRuntimeConnector:
     async def get_run(self, run_id, *, tenant_id, user_id, scope=None, roles=None, correlation_id=None) -> dict:
         return await self._request(
             "GET",
-            f"/runs/{run_id}",
+            f"/runs/{_runtime_segment(run_id)}",
             tenant_id=tenant_id,
             user_id=user_id,
             scope=scope, roles=roles,
@@ -432,7 +444,7 @@ class AgentRuntimeConnector:
     ) -> dict:
         return await self._request(
             "GET",
-            f"/runs/{run_id}/events",
+            f"/runs/{_runtime_segment(run_id)}/events",
             tenant_id=tenant_id,
             user_id=user_id,
             scope=scope, roles=roles,
@@ -445,7 +457,7 @@ class AgentRuntimeConnector:
     ) -> dict:
         return await self._request(
             "GET",
-            f"/runs/{run_id}/artifacts",
+            f"/runs/{_runtime_segment(run_id)}/artifacts",
             tenant_id=tenant_id,
             user_id=user_id,
             scope=scope, roles=roles,
@@ -464,7 +476,7 @@ class AgentRuntimeConnector:
     ) -> dict:
         return await self._request(
             "GET",
-            f"/runs/{run_id}/logs",
+            f"/runs/{_runtime_segment(run_id)}/logs",
             tenant_id=tenant_id,
             user_id=user_id,
             scope=scope, roles=roles,
@@ -487,7 +499,7 @@ class AgentRuntimeConnector:
         A raw (non-JSON) GET so binary artifacts stream through unchanged. Errors
         are mapped to the same taxonomy as :meth:`_request`.
         """
-        path = f"{_API_PREFIX}/runs/{run_id}/artifacts/{artifact_id}"
+        path = f"{_API_PREFIX}/runs/{_runtime_segment(run_id)}/artifacts/{_runtime_segment(artifact_id)}"
         url = f"{self._base_url}{path}"
         headers = self._identity_headers(
             tenant_id=tenant_id,
@@ -497,7 +509,7 @@ class AgentRuntimeConnector:
             idempotency_key=None,
         )
         try:
-            resp = await self._client.request("GET", url, headers=headers)
+            resp = await self._client.request("GET", url, headers=headers, follow_redirects=False)
         except httpx.TimeoutException as exc:
             raise AgentRuntimeError("timeout", f"runtime request timed out: {exc}", 504) from exc
         except httpx.HTTPError as exc:
@@ -604,7 +616,7 @@ class AgentRuntimeConnector:
     ) -> dict:
         return await self._request(
             "POST",
-            f"/runs/{run_id}/cancel",
+            f"/runs/{_runtime_segment(run_id)}/cancel",
             tenant_id=tenant_id,
             user_id=user_id,
             scope=scope, roles=roles,
@@ -618,7 +630,7 @@ class AgentRuntimeConnector:
     ) -> dict:
         return await self._request(
             "POST",
-            f"/runs/{run_id}/retry",
+            f"/runs/{_runtime_segment(run_id)}/retry",
             tenant_id=tenant_id,
             user_id=user_id,
             scope=scope, roles=roles,

@@ -112,7 +112,9 @@ def create_app(adapter: UpstreamAdapter) -> "web.Application":
         rel_path = request.match_info.get("tail", "")
         rel_path = "/" + rel_path.lstrip("/")
 
-        if rel_path not in adapter.allowed_paths:
+        # Only the adapter supplies the forwarded path. Keep query data separate.
+        rel_path = next((path for path in adapter.allowed_paths if path == rel_path), None)
+        if rel_path is None:
             allowed = ", ".join(sorted(adapter.allowed_paths))
             return _json_error(
                 404,
@@ -123,9 +125,9 @@ def create_app(adapter: UpstreamAdapter) -> "web.Application":
 
         try:
             cred = adapter.get_credential()
-        except Exception as exc:
-            logger.warning("proxy: credential resolution failed: %s", exc)
-            return _json_error(401, str(exc), code="upstream_auth_failed")
+        except Exception:
+            logger.warning("proxy: credential resolution failed")
+            return _json_error(401, "Upstream authentication failed", code="upstream_auth_failed")
 
         # Forward body verbatim. Read into memory once — request bodies for
         # chat/completions/embeddings are small (<1MB typically). If we ever
@@ -137,9 +139,6 @@ def create_app(adapter: UpstreamAdapter) -> "web.Application":
 
         async def _send_upstream(active_cred: UpstreamCredential):
             upstream_url = f"{active_cred.base_url.rstrip('/')}{rel_path}"
-            # Preserve query string verbatim.
-            if request.query_string:
-                upstream_url = f"{upstream_url}?{request.query_string}"
 
             fwd_headers = _filter_request_headers(request.headers)
             fwd_headers["Authorization"] = f"{active_cred.token_type} {active_cred.bearer}"
@@ -158,6 +157,7 @@ def create_app(adapter: UpstreamAdapter) -> "web.Application":
                 upstream_resp = await session.request(
                     request.method,
                     upstream_url,
+                    params=request.query,
                     data=body if body else None,
                     headers=fwd_headers,
                     allow_redirects=False,
@@ -170,14 +170,14 @@ def create_app(adapter: UpstreamAdapter) -> "web.Application":
         async def _open_upstream(active_cred: UpstreamCredential):
             try:
                 return await _send_upstream(active_cred)
-            except RuntimeError as exc:
-                return _json_error(500, str(exc)), None
-            except aiohttp.ClientError as exc:
-                logger.warning("proxy: upstream connection failed: %s", exc)
+            except RuntimeError:
+                return _json_error(500, "Upstream unavailable"), None
+            except aiohttp.ClientError:
+                logger.warning("proxy: upstream connection failed")
                 return (
                     _json_error(
                         502,
-                        f"upstream connection failed: {exc}",
+                        "Upstream connection failed",
                         code="upstream_unreachable",
                     ),
                     None,
@@ -203,8 +203,8 @@ def create_app(adapter: UpstreamAdapter) -> "web.Application":
                     failed_credential=cred,
                     status_code=upstream_resp.status,
                 )
-            except Exception as exc:
-                logger.warning("proxy: retry credential resolution failed: %s", exc)
+            except Exception:
+                logger.warning("proxy: retry credential resolution failed")
                 retry_cred = None
 
             if retry_cred is not None:
@@ -227,7 +227,7 @@ def create_app(adapter: UpstreamAdapter) -> "web.Application":
                 if chunk:
                     await resp.write(chunk)
         except (aiohttp.ClientError, asyncio.CancelledError) as exc:
-            logger.warning("proxy: streaming interrupted: %s", exc)
+            logger.warning("proxy: streaming interrupted")
         finally:
             upstream_resp.release()
             await session.close()

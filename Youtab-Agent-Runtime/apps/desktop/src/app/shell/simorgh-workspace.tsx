@@ -41,6 +41,16 @@ export function forecastIssue(issue: string | undefined, question: string) {
     'ترجمه با درخواست شما یکی نبود. هیچ محاسبه‌ای انجام نشد. چه معیاری و چه عملیاتی مدنظر است؟',
     'De vertaling kwam niet overeen. Welke maat en bewerking bedoelt u?',
     'The translation did not match. Nothing was calculated. Which measure and operation did you mean?')
+  if (issue === 'work_conflicting_instructions') return ask(
+    'دستور متناقض رد شد. فقط عبارت محاسبه را وارد کنید.', 'Tegenstrijdige instructies geweigerd. Geef alleen de berekening.', 'Conflicting instructions rejected. Enter only the calculation.')
+  if (issue === 'work_local_only') return ask(
+    'محاسبه محلی به مرورگر یا اینترنت دسترسی ندارد.', 'De lokale berekening heeft geen toegang tot de browser of internet.', 'Browser access is blocked in local calculations. No network request was made.')
+  if (issue === 'work_database_required') return ask(
+    'کدام منبع مجاز را می‌خواهید؟ فایل خروجی را پیوست کنید.', 'Welke toegestane database bedoelt u? Voeg een export toe.', 'Which authorized database do you mean? Attach an export for local analysis or select a connected workspace.')
+  if (issue === 'work_history_required') return ask(
+    'برای پیش‌بینی، فایل سوابق تاریخ‌دار را پیوست کنید.', 'Voeg historische gegevens met datums toe voor een prognose.', 'Cannot forecast without data. Attach dated historical records and specify the forecast period.')
+  if (issue === 'work_invalid_expression') return ask(
+    'عبارت محاسبه کامل یا معتبر نیست.', 'Onvolledige of ongeldige berekening.', 'Incomplete or invalid calculation. Check the expression or attach a data source.')
   if (issue === 'work_personal_format_unsupported') return ask(
     'برای تحلیل شخصی فایل XLSX، CSV، TSV یا JSON پیوست کنید.',
     'Voeg voor lokale analyse een XLSX-, CSV-, TSV- of JSON-bestand toe.',
@@ -385,6 +395,7 @@ function Calculator({ profile,project,session,selectSession }: {
         const reply = await request(profile, {action:'calculate',text,explanationEngine:selected})
         if (generation.current !== id) return false
         remember(reply)
+        if (reply.issue) {setResults([{label:'Work',reply}]);return false}
         if (!reply.receipt) {setError(reply.error ?? 'unavailable');return false}
         setReceipt(reply.receipt)
         if (explain && !selected) notify('Calculation only. Choose an available model for explanations.')

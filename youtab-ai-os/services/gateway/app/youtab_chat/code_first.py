@@ -223,7 +223,9 @@ def match_calculation(text: str | None) -> tuple[str, str, str] | None:
     normalized = text.strip().lower().translate(_DIGITS)
     # Strip only a complete request for arithmetic steps. Preserve the
     # untouched utterance for the proof and opt in to no model here.
-    steps = _PERSIAN_STEPS.fullmatch(normalized)
+    steps = _PERSIAN_STEPS.fullmatch(normalized) or re.fullmatch(
+        r"(?:explain(?: the steps (?:of|for))?|leg uit|توضیح بده)\s+(.+)", normalized,
+    )
     if steps:
         normalized = steps.group(1).strip()
     # Keep dependent arithmetic inside the existing dual evaluator.

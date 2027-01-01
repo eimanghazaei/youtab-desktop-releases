@@ -8119,6 +8119,37 @@ async def _start_desktop_ollama():
         _log.warning("Bundled Ollama unavailable")
 
 
+def _model_probe(base: str, credential: str | None):
+    """Only public TLS targets use DNS. Local model exceptions use literal addresses."""
+    from ipaddress import ip_address, ip_network
+    from urllib.parse import urlsplit
+    from tools.url_safety import ssrf_safe_http_transport
+    from youtab_agent_cli.network_policy import check_provider
+
+    if not re.fullmatch(r"https?://[a-zA-Z0-9.:\[\]-]+(?:/[a-zA-Z0-9_-]+)*", base):
+        raise ValueError("Invalid model endpoint")
+    parsed = urlsplit(base)
+    host = parsed.hostname
+    if not host or parsed.port == 0:
+        raise ValueError("Invalid model host")
+    check_provider(base)
+    if host in ("localhost", "127.0.0.1", "::1") and parsed.port in (11434, 1234, 8080, 8000):
+        local = "[::1]" if host == "::1" else "127.0.0.1"
+        return f"{parsed.scheme}://{local}:{parsed.port}{parsed.path}", None
+    if parsed.scheme == "http" and parsed.port == 11434 and not credential and parsed.path in ("", "/v1"):
+        # A saved LAN model is an explicit user choice, never an arbitrary LAN probe.
+        address = ip_address(host)
+        if any(address in ip_network(net) for net in ("10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16", "100.64.0.0/10")):
+            for endpoint in _custom_endpoint_response(load_config())["endpoints"]:
+                saved = endpoint["base_url"].rstrip("/")
+                if saved == base:
+                    return saved, None
+    if parsed.scheme != "https":
+        raise ValueError("Use HTTPS or a configured local model")
+    # The transport pins validated DNS results at connect time, including on retries.
+    return base, ssrf_safe_http_transport(trust_env=False)
+
+
 @app.post("/api/providers/custom-endpoints/validate")
 async def validate_custom_endpoint(body: CustomEndpointUpdate):
     """Probe a custom endpoint by calling its OpenAI-compatible /models URL."""
@@ -8129,6 +8160,10 @@ async def validate_custom_endpoint(body: CustomEndpointUpdate):
         return {"ok": False, "reachable": True, "message": "Enter an endpoint URL first.", "models": []}
 
     from urllib.parse import urlsplit
+    try:
+        base_url, transport = _model_probe(base_url, body.api_key)
+    except (ValueError, PermissionError):
+        return {"ok": False, "reachable": True, "message": "Model destination is not permitted.", "models": []}
     parsed = urlsplit(base_url)
     if (parsed.scheme == "http" and parsed.hostname in ("localhost", "127.0.0.1", "::1")
             and not parsed.username and not parsed.password and not parsed.query and not parsed.fragment
@@ -8154,7 +8189,7 @@ async def validate_custom_endpoint(body: CustomEndpointUpdate):
         headers["Authorization"] = f"Bearer {body.api_key.strip()}"
 
     try:
-        with httpx.Client(timeout=httpx.Timeout(8.0)) as client:
+        with httpx.Client(timeout=8, transport=transport, follow_redirects=False, trust_env=False) as client:
             resp = client.get(url, headers=headers)
     except Exception:
         return {"ok": False, "reachable": False, "message": f"Could not reach {url}.", "models": []}
@@ -8189,15 +8224,21 @@ async def validate_provider_credential(body: EnvVarUpdate, request: Request):
     # ids the endpoint advertises (OpenAI ``/v1/models`` shape) so the GUI can
     # auto-pick a default without asking the user to type a model name.
     if key == "OPENAI_BASE_URL":
-        url = value.rstrip("/") + "/models"
+        try:
+            base, transport = _model_probe(value.rstrip("/"), body.api_key)
+        except (ValueError, PermissionError):
+            return {"ok": False, "reachable": True, "message": "Model destination is not permitted."}
+        url = base + "/models"
         # Send the optional API key so endpoints that require auth on
         # ``/v1/models`` (many hosted OpenAI-compatible servers) still enumerate
         # their models instead of returning an empty list behind a 401.
         api_key = (body.api_key or "").strip()
         headers = {"Authorization": f"Bearer {api_key}"} if api_key else None
         try:
-            with httpx.Client(timeout=httpx.Timeout(8.0)) as client:
+            with httpx.Client(timeout=8, transport=transport, follow_redirects=False, trust_env=False) as client:
                 resp = client.get(url, headers=headers)
+            if 300 <= resp.status_code < 400:
+                return {"ok": False, "reachable": True, "message": "Provider redirects are not accepted."}
             return {"ok": True, "reachable": True, "message": "", "models": _parse_model_ids(resp)}
         except Exception:
             return {"ok": False, "reachable": False, "message": f"Could not reach {url}."}
@@ -12804,7 +12845,7 @@ def _mcp_install_action_name(name: str) -> str:
     re-click or a second catalog install doesn't overwrite the first's tracked
     process/log while its git clone is still running."""
     slug = re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")[:48] or "server"
-    digest = hashlib.sha1(name.encode()).hexdigest()[:8]
+    digest = hashlib.sha256(name.encode()).hexdigest()[:24]
     action = f"mcp-install-{slug}-{digest}"
     _ACTION_LOG_FILES.setdefault(action, f"action-{action}.log")
     return action
@@ -13768,7 +13809,7 @@ def _hub_action_name(verb: str, key: str) -> str:
     (readable) + hash (collision-proof) keys each action to its own row.
     """
     slug = re.sub(r"[^a-z0-9]+", "-", key.lower()).strip("-")[:48] or "skill"
-    digest = hashlib.sha1(key.encode()).hexdigest()[:8]
+    digest = hashlib.sha256(key.encode()).hexdigest()[:24]
     name = f"skills-{verb}-{slug}-{digest}"
     _ACTION_LOG_FILES.setdefault(name, f"action-{name}.log")
     return name

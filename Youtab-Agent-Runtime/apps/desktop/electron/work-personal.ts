@@ -8,7 +8,7 @@ import { hiddenWindowsChildOptions } from './windows-child-options'
 import type { WorkAction, WorkReply, WorkResult } from '../src/store/work-surface'
 
 type Row = [string,string,string,string]
-type Local = { receipt: WorkResult; rows: Row[] } | { error:'invalid' }
+type Local = { receipt: WorkResult; rows: Row[]; explain?:boolean } | { error:'invalid' } | { issue:string }
 // Standalone Work shares the admitted interpreter with the Agent. Development
 // builds can still exercise the packaged Work layout without a signing key.
 type Settings = { guardHash?:string; interpreter?:string; home:string; online:boolean; allowed:(url:string)=>boolean; log?:(message:string)=>void; network?:Record<string,string> }

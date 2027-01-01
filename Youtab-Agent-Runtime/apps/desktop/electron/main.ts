@@ -204,7 +204,7 @@ import {
 import { isTrustedSimorghRendererUrl, normalizeOrganizationAdminUrl } from './simorgh-account-stage'
 import { runWorkAction, type WorkScope } from './simorgh-work'
 import { readWorkExcel } from './simorgh-work-excel'
-import { desktopCalculation, desktopFile, personalWorkspace, personalModels, personalExplanation } from './work-personal'
+import { formatPlan, desktopCalculation, desktopFile, personalWorkspace, personalModels, personalExplanation } from './work-personal'
 import type { WorkResult, WorkEntry, WorkSession } from '../src/store/work-surface'
 import { ensureSpawnHelperExecutable } from './spawn-helper-perms'
 import { createBootstrapCoordinator, sshConfigFingerprint } from './ssh-bootstrap-coordinator'
@@ -10198,10 +10198,16 @@ ipcMain.handle('youtab:simorgh:work', async (event, payload) => {
       try {
         const local=await desktopCalculation(home,payload.text,interpreter)
         if (personalWork.get(sender)!==state || _loadNativeTokens(portal)) return {error:'denied'}
+        if ('issue' in local) return {...local,...workHistory(state.history,{question:payload.text,issue:local.issue})}
         if ('error' in local) return local
         const receipt=local.receipt
         if (!receipt?.eventHash || receipt.verification!=='verified') return {error:'unavailable'}
         state.receipt=receipt
+        // Explicit explanations also work offline using only replayed arithmetic.
+        if (!id && local.explain && local.rows.length) {
+          receipt.explanation=formatPlan('words',local.rows,/[\u0600-\u06ff]/.test(payload.text))
+          receipt.status='completed'
+        }
         if (id) {
           receipt.status='pending'
           receipt.providerModel=id

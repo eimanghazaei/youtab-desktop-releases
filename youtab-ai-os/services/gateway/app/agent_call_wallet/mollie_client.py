@@ -269,12 +269,16 @@ async def create_customer(
 
 async def get_payment(payment_id: str) -> MolliePayment:
     """Fetch a payment's authoritative state — the only source of truth."""
-    if not _PAYMENT_ID.match(payment_id or ""):
+    from urllib.parse import quote
+
+    # Use only the canonical payment token, never a webhook-supplied path.
+    token = _PAYMENT_ID.fullmatch(payment_id or "")
+    if not token:
         raise MollieError("malformed payment id")
     try:
         async with httpx.AsyncClient(timeout=_TIMEOUT) as client:
             response = await client.get(
-                f"{MOLLIE_API_BASE}/payments/{payment_id}", headers=_headers()
+                f"{MOLLIE_API_BASE}/payments/{quote(token.group(), safe='')}", headers=_headers()
             )
     except httpx.HTTPError as exc:
         raise MollieError(f"mollie get_payment transport error: {type(exc).__name__}") from exc

@@ -796,11 +796,15 @@ class BlueBubblesAdapter(BasePlatformAdapter):
         if not self.client:
             return None
         try:
-            encoded = quote(att_guid, safe="")
+            # Attachment IDs come from messages. Never follow a redirect with the server password.
+            match = re.fullmatch(r"[A-Za-z0-9_-]{1,256}", att_guid)
+            if not match:
+                return None
+            encoded = quote(match.group(), safe="")
             resp = await self.client.get(
                 self._api_url(f"/api/v1/attachment/{encoded}/download"),
                 timeout=60,
-                follow_redirects=True,
+                follow_redirects=False,
             )
             resp.raise_for_status()
             data = resp.content

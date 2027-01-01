@@ -3309,6 +3309,20 @@ def _fake_httpx_client(*, status: int | None = None, raise_exc: bool = False):
     return _Client
 
 
+def test_model_probe_boundaries(monkeypatch):
+    from youtab_agent_cli import network_policy, web_server
+
+    monkeypatch.setattr(network_policy, "MODE", "Online")
+    for url in ("http://169.254.169.254", "https://x@y", "https://x/v1/../admin",
+                "https://x/v1?query", "http://127.0.0.1:22"):
+        with pytest.raises(ValueError):
+            web_server._model_probe(url, "")
+    assert web_server._model_probe("http://localhost:11434/v1", "") == ("http://127.0.0.1:11434/v1", None)
+    monkeypatch.setattr(network_policy, "MODE", "Offline")
+    with pytest.raises(PermissionError):
+        web_server._model_probe("https://example.org/v1", "")
+
+
 class TestValidateProviderCredential:
     """Live-probe credential validation (/api/providers/validate)."""
 
