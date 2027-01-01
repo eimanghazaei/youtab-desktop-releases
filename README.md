@@ -1,10 +1,24 @@
-# Youtab Desktop
+# Youtab Desktop and Simorgh
 
-Official Windows and macOS distribution channel for Youtab B.V.
+This repository contains the Windows and macOS desktop source snapshot, the Gateway and the optional Simorgh Provider. The folders below belong to this single repository.
 
-[Approved downloads](https://github.com/eimanghazaei/youtab-desktop-releases/releases)
+## Where Simorgh runs
 
-No installer is approved until a signed release appears here. Check the publisher and published SHA-256 before installation. Source code, user data and internal builds do not belong in this repository.
+| Component | Source |
+|---|---|
+| Work composer | [Work workspace](Youtab-Agent-Runtime/apps/desktop/src/app/shell/simorgh-workspace.tsx) |
+| Electron request routing | [Simorgh Work](Youtab-Agent-Runtime/apps/desktop/electron/simorgh-work.ts) |
+| Local arithmetic and attachments | [Packaged Work Brain entry](Youtab-Agent-Runtime/apps/desktop/electron/work_calculation.py) |
+| Deterministic calculations | [Code First](youtab-ai-os/services/gateway/app/youtab_chat/code_first.py) |
+| Verification and audit | [Brain runtime](youtab-ai-os/services/gateway/app/brain/runtime.py) |
+| Managed inference | [Gateway Simorgh](youtab-ai-os/services/gateway/app/inference/simorgh.py) |
+| Optional HTTP and MCP transport | [Simorgh Provider](simorgh-provider/) |
+
+Personal calculations run locally. The optional provider forwards authorized requests to the configured Gateway. It does not issue verification receipts. The provider tests use a controlled backend and do not certify an end-to-end installation.
+
+## Downloads
+
+[Releases](https://github.com/eimanghazaei/youtab-desktop-releases/releases) lists published downloads. Source archives are not installers. Verify the publisher and checksum before installation. Only use a release explicitly approved for your platform.
 
 ## Rights and authorized use
 

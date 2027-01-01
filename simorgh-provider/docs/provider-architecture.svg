@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1040" viewBox="0 0 1280 1040">
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#64748b"/></marker></defs>
+<rect width="1280" height="1040" fill="#f8fafc"/>
+<style>text{font-family:Arial,sans-serif;fill:#0f172a} .title{font-size:28px;font-weight:bold} .label{font-size:18px;font-weight:bold} .small{font-size:15px} .edge{fill:none;stroke:#64748b;stroke-width:2;marker-end:url(#arrow)}</style>
+<text x="40" y="48" class="title">Simorgh Provider — architecture v0.1</text>
+<text x="40" y="77" class="small">Solid adapter boxes: local conformance tested. Dashed boxes: gated target. Existing backend remains authoritative.</text>
+<rect x="40" y="110" width="360" height="72" rx="12" fill="#e0f2fe" stroke="#475569" stroke-width="2"/>
+<text x="220.0" y="139" text-anchor="middle" class="label">Youtab / approved clients</text>
+<text x="220.0" y="163" text-anchor="middle" class="small">Existing user identity and session</text>
+<rect x="445" y="110" width="360" height="72" rx="12" fill="#e0f2fe" stroke="#475569" stroke-width="2"/>
+<text x="625.0" y="139" text-anchor="middle" class="label">Agent Runtime</text>
+<text x="625.0" y="163" text-anchor="middle" class="small">Existing MCP loader / core loop</text>
+<rect x="850" y="110" width="390" height="72" rx="12" fill="#e0f2fe" stroke="#475569" stroke-width="2" stroke-dasharray="8 5"/>
+<text x="1045.0" y="139" text-anchor="middle" class="label">Named model-provider install</text>
+<text x="1045.0" y="163" text-anchor="middle" class="small">Lossless native tools/history gate</text>
+<rect x="40" y="220" width="360" height="72" rx="12" fill="#e0f2fe" stroke="#475569" stroke-width="2"/>
+<text x="220.0" y="249" text-anchor="middle" class="label">REST + raw chat SSE</text>
+<text x="220.0" y="273" text-anchor="middle" class="small">Loopback candidate; bearer per caller</text>
+<rect x="445" y="220" width="360" height="72" rx="12" fill="#e0f2fe" stroke="#475569" stroke-width="2"/>
+<text x="625.0" y="249" text-anchor="middle" class="label">MCP stdio</text>
+<text x="625.0" y="273" text-anchor="middle" class="small">Two tools; trusted process identity</text>
+<rect x="850" y="220" width="390" height="72" rx="12" fill="#e0f2fe" stroke="#475569" stroke-width="2" stroke-dasharray="8 5"/>
+<text x="1045.0" y="249" text-anchor="middle" class="label">Remote MCP HTTP</text>
+<text x="1045.0" y="273" text-anchor="middle" class="small">OAuth / resource audience gate</text>
+<path class="edge" d="M220,182 L220,220"/>
+<path class="edge" d="M625,182 L625,220"/>
+<path class="edge" d="M1045,182 L1045,220" stroke-dasharray="7 5"/>
+<rect x="140" y="335" width="1000" height="76" rx="12" fill="#dbeafe" stroke="#475569" stroke-width="2"/>
+<text x="640.0" y="364" text-anchor="middle" class="label">ONE transport adapter — separate installable codebase</text>
+<text x="640.0" y="388" text-anchor="middle" class="small">No Brain, routing, handler catalog, memory, retries or run store</text>
+<path class="edge" d="M220,292 L220,335"/>
+<path class="edge" d="M625,292 L625,335"/>
+<path class="edge" d="M1045,292 L1045,335" stroke-dasharray="7 5"/>
+<rect x="140" y="450" width="1000" height="78" rx="12" fill="#dcfce7" stroke="#475569" stroke-width="2"/>
+<text x="640.0" y="479" text-anchor="middle" class="label">Existing canonical Gateway + Chat / Brain</text>
+<text x="640.0" y="503" text-anchor="middle" class="small">JWT / revocation / ownership / run IDs / SSE / ledger</text>
+<path class="edge" d="M640,411 L640,450"/>
+<text x="150" y="551" class="small">Current EP0 can run before Brain: ADR reconciliation remains open. Adapter preserves current backend behavior.</text>
+<rect x="40" y="595" width="350" height="100" rx="12" fill="#fef3c7" stroke="#475569" stroke-width="2" stroke-dasharray="8 5"/>
+<text x="215.0" y="624" text-anchor="middle" class="label">Code-first candidate</text>
+<text x="215.0" y="648" text-anchor="middle" class="small">Reuse audited handlers + matcher</text>
+<text x="215.0" y="672" text-anchor="middle" class="small">Production promotion gate</text>
+<rect x="455" y="595" width="350" height="100" rx="12" fill="#fef3c7" stroke="#475569" stroke-width="2" stroke-dasharray="8 5"/>
+<text x="630.0" y="624" text-anchor="middle" class="label">Qwen helper / cognition</text>
+<text x="630.0" y="648" text-anchor="middle" class="small">Only when needed; full tool catalog</text>
+<text x="630.0" y="672" text-anchor="middle" class="small">Structured repair: at most 3 attempts</text>
+<rect x="870" y="595" width="370" height="100" rx="12" fill="#dcfce7" stroke="#475569" stroke-width="2"/>
+<text x="1055.0" y="624" text-anchor="middle" class="label">Existing memory + Runtime</text>
+<text x="1055.0" y="648" text-anchor="middle" class="small">Archive separate from truth promotion</text>
+<text x="1055.0" y="672" text-anchor="middle" class="small">Signed scoped effect admission</text>
+<path class="edge" d="M220,528 L220,595" stroke-dasharray="7 5"/>
+<path class="edge" d="M630,528 L630,595" stroke-dasharray="7 5"/>
+<path class="edge" d="M1055,528 L1055,595" stroke-dasharray="7 5"/>
+<path class="edge" d="M390,645 L455,645" stroke-dasharray="7 5"/>
+<rect x="40" y="740" width="765" height="95" rx="12" fill="#fef3c7" stroke="#475569" stroke-width="2" stroke-dasharray="8 5"/>
+<text x="422.5" y="769" text-anchor="middle" class="label">Precise guard + independent verification + Authority</text>
+<text x="422.5" y="793" text-anchor="middle" class="small">Verify interpretation and postconditions; preserve authorized capabilities</text>
+<text x="422.5" y="817" text-anchor="middle" class="small">Third rejected proposal returns to the user; no automatic fourth attempt</text>
+<path class="edge" d="M220,695 L220,740" stroke-dasharray="7 5"/>
+<path class="edge" d="M630,695 L630,740" stroke-dasharray="7 5"/>
+<rect x="870" y="740" width="370" height="95" rx="12" fill="#f1f5f9" stroke="#475569" stroke-width="2"/>
+<text x="1055.0" y="769" text-anchor="middle" class="label">Existing benchmark environment</text>
+<text x="1055.0" y="793" text-anchor="middle" class="small">Remains here for future testing</text>
+<text x="1055.0" y="817" text-anchor="middle" class="small">No harness imports in provider</text>
+<rect x="40" y="875" width="765" height="82" rx="12" fill="#fef3c7" stroke="#475569" stroke-width="2" stroke-dasharray="8 5"/>
+<text x="422.5" y="904" text-anchor="middle" class="label">Typed task outcome + evidence</text>
+<text x="422.5" y="928" text-anchor="middle" class="small">EOF and nonempty prose do not prove task completion</text>
+<path class="edge" d="M420,835 L420,875" stroke-dasharray="7 5"/>
+<rect x="870" y="875" width="370" height="82" rx="12" fill="#fef3c7" stroke="#475569" stroke-width="2" stroke-dasharray="8 5"/>
+<text x="1055.0" y="904" text-anchor="middle" class="label">Production / scale gates</text>
+<text x="1055.0" y="928" text-anchor="middle" class="small">Live backend → load → real devices</text>
+<text x="1055.0" y="952" text-anchor="middle" class="small">Release review → authorized deploy</text>
+<text x="40" y="1002" class="small">No deployment claim. Local 26-test proof uses a controlled backend; actual Runtime MCP loader/subprocess is exercised.</text>
+</svg>

@@ -1,0 +1,11 @@
+# SAMPLE ONLY: replace the executable path; never insert a credential here.
+# Existing Runtime expands environment references. Set them securely outside files.
+mcp_servers:
+  simorgh:
+    command: /absolute/path/to/venv/bin/simorgh-provider
+    args: [mcp]
+    env:
+      SIMORGH_GATEWAY_URL: ${SIMORGH_GATEWAY_URL}
+      SIMORGH_GATEWAY_TOKEN: ${SIMORGH_GATEWAY_TOKEN}
+    connect_timeout: 20
+    timeout: 950
