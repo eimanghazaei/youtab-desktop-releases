@@ -140,7 +140,10 @@ class AgentRuntimeConnector:
             # boundary is not configured — fail loudly rather than send an
             # unauthenticatable request.
             raise ValueError("AgentRuntimeConnector requires a >=43-char service secret")
-        self._base_url = base_url.rstrip("/")
+        self._base_url = httpx.URL(base_url.rstrip("/"))
+        if (self._base_url.scheme not in {"http", "https"} or not self._base_url.host
+                or self._base_url.userinfo or self._base_url.query or self._base_url.fragment):
+            raise ValueError("Invalid runtime origin")
         self._secret = secret
         self._contract_version = str(contract_version)
         self._timeout = timeout
@@ -217,6 +220,14 @@ class AgentRuntimeConnector:
 
     # ---- core request ----------------------------------------------------
 
+    def _runtime_url(self, path: str) -> httpx.URL:
+        """Only the configured origin can receive the signed request and service credential."""
+        base = self._base_url
+        target = base.copy_with(path=base.path.rstrip("/") + path)
+        if target.raw_path != base.raw_path.rstrip(b"/") + path.encode("ascii"):
+            raise AgentRuntimeError("invalid_path", "Non-canonical runtime path", 400)
+        return target
+
     async def _request(
         self,
         method: str,
@@ -235,7 +246,7 @@ class AgentRuntimeConnector:
         idempotency_key: str | None = None,
     ) -> dict[str, Any]:
         path = f"{_API_PREFIX}{subpath}"
-        url = f"{self._base_url}{path}"
+        url = self._runtime_url(path)
         # Canonical body bytes: exactly what is sent, so the engine's body hash
         # matches. httpx would re-encode json=..., so we encode once here and
         # send content=... to keep the signed bytes identical to the wire bytes.
@@ -500,7 +511,7 @@ class AgentRuntimeConnector:
         are mapped to the same taxonomy as :meth:`_request`.
         """
         path = f"{_API_PREFIX}/runs/{_runtime_segment(run_id)}/artifacts/{_runtime_segment(artifact_id)}"
-        url = f"{self._base_url}{path}"
+        url = self._runtime_url(path)
         headers = self._identity_headers(
             tenant_id=tenant_id,
             user_id=user_id,

@@ -800,9 +800,12 @@ class BlueBubblesAdapter(BasePlatformAdapter):
             match = re.fullmatch(r"[A-Za-z0-9_-]{1,256}", att_guid)
             if not match:
                 return None
-            encoded = quote(match.group(), safe="")
+            # URL fields keep the configured origin and password independent of the path.
+            base = httpx.URL(self.server_url)
+            path = base.path.rstrip("/") + "/api/v1/attachment/" + match.group() + "/download"
+            target = base.copy_with(path=path, params={"password": self.password})
             resp = await self.client.get(
-                self._api_url(f"/api/v1/attachment/{encoded}/download"),
+                target,
                 timeout=60,
                 follow_redirects=False,
             )

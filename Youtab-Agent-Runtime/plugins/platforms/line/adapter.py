@@ -108,7 +108,7 @@ from gateway.config import Platform
 LINE_REPLY_URL = "https://api.line.me/v2/bot/message/reply"
 LINE_PUSH_URL = "https://api.line.me/v2/bot/message/push"
 LINE_LOADING_URL = "https://api.line.me/v2/bot/chat/loading/start"
-LINE_CONTENT_URL_FMT = "https://api-data.line.me/v2/bot/message/{message_id}/content"
+LINE_CONTENT_BASE = "https://api-data.line.me/v2/bot/message"
 LINE_BOT_INFO_URL = "https://api.line.me/v2/bot/info"
 
 # LINE Messaging API hard limits
@@ -538,7 +538,11 @@ class _LineClient:
         segment = re.fullmatch(r"[A-Za-z0-9_-]{1,128}", message_id)
         if not segment:
             raise ValueError("Invalid LINE message ID")
-        url = LINE_CONTENT_URL_FMT.format(message_id=_urlquote(segment.group(), safe=""))
+        from yarl import URL
+
+        # The URL library appends each component below the fixed LINE origin.
+        base = URL(LINE_CONTENT_BASE)
+        url = base.with_path(f"{base.path}/{segment.group()}/content")
         timeout = aiohttp.ClientTimeout(total=30.0)
         async with aiohttp.ClientSession(timeout=timeout, trust_env=False) as session:
             async with session.get(url, allow_redirects=False, headers={"Authorization": f"Bearer {self._token}"}) as resp:
