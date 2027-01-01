@@ -1,0 +1,116 @@
+fastapi
+uvicorn[standard]
+pydantic
+email-validator
+# Capped below 2.1: SQLAlchemy 2.1.0 changed the default driver for a bare
+# ``postgresql://`` URL from psycopg2 to psycopg (v3) AND made create_engine
+# import the driver eagerly. With only psycopg2-binary installed, that turns
+# every ``postgresql://`` engine — including the module-level engine in
+# app.db.database — into an import-time ``ModuleNotFoundError: No module named
+# 'psycopg'``, which broke CI collection and would break a fresh gateway image
+# build. Pin to the psycopg2 default the service already runs; a move to
+# psycopg (v3) is a deliberate, separately-tested change, not an implicit
+# side effect of an unpinned upgrade.
+sqlalchemy>=2.0.30,<2.1
+psycopg2-binary
+# Pinned to the same minor as the Qdrant server the memory-claims evidence job
+# runs (qdrant/qdrant:v1.15.4). qdrant-client refuses to certify a pairing whose
+# minor differs by more than one and logs an "incompatible … version" UserWarning
+# (client 1.19.0 against server v1.12.4 did exactly that). We keep the check on —
+# never check_compatibility=False — and pin the pair so it stays green cleanly.
+qdrant-client==1.15.1
+PyJWT[crypto]==2.15.1
+passlib[bcrypt]
+bcrypt==4.0.1
+python-multipart
+alembic
+prometheus-client
+
+# --- Phase 1 — memory subsystem -----------------------------------------------
+# fastembed: ONNX-based embeddings (~80MB, CPU-friendly, no torch).
+# Pinned conservatively; bumps go through Dependabot.
+fastembed>=0.5.0
+# pgvector wire-protocol for SQLAlchemy. Optional at runtime — the JSON
+# fallback in app.memory.models works on vanilla Postgres too.
+pgvector>=0.2.5,<0.4
+
+# --- Phase 3 — real telephony ---------------------------------------------------
+# twilio: official Python SDK; used by app.voice.twilio_client.
+twilio>=9.0.0,<10
+# tenacity: retry policy for Twilio API calls.
+tenacity>=8.2.0,<10
+# minio: S3-compatible client for the recordings mirror.
+minio>=7.2.0,<8
+# httpx is already pulled in transitively but pin to keep webhook tests reproducible.
+httpx>=0.27
+
+# --- Phase 4 — realtime voice streaming -----------------------------------------
+# websockets: client for the Deepgram realtime WSS endpoint.
+# (FastAPI's server-side WS uses Starlette's built-in handler; this dep is
+# the *outbound* client used by Deepgram STT.)
+websockets>=12.0,<14
+
+# --- Phase 5.F.1.4.c — WebAuthn / hardware-token step-up ------------------------
+# Yubico's reference Python implementation of the FIDO2 / WebAuthn protocols.
+# Used by app.auth.webauthn_service for ceremony orchestration (challenge
+# mint / attestation parse / assertion verify / counter monotonicity).
+# Pinned strictly per operator decision 2026-05-14 — hash pinning is a
+# follow-on hardening item.
+fido2>=1.2.0
+
+# --- Phase 5.G.1 — Africa's Talking SMS provider ----------------------------
+# AT is the first regional SMS provider in Phase 5.G (operator-locked order:
+# Africa's Talking → Vonage → Aliyun → Infobip). Used by
+# app.voice.verification.channels.sms_at for SMS delivery to NL recipients
+# when the router selects this provider. Dormant in production by default —
+# AT_ENABLED=true env flag must be set to register the channel at runtime.
+# Pinned conservatively; bumps go through Dependabot.
+africastalking>=2.0.0,<3
+
+cryptography>=50.0.2
+
+pytest-asyncio>=0.23.0
+
+tzdata>=2024.1
+
+# Gateway Dockerfile backports GHSA-rr9w-vmjp-9cg9 against this exact ABI.
+Pillow==13.0.0
+
+# Pure-Python PDF text extraction for chat attachment carriage
+# (app/files/content_extraction.py). No system libraries required.
+pypdf>=7.4.2
+
+# PDF generation for voicemail transcripts (app/voice/pdf.py).
+reportlab>=4.2.0
+
+# Hardened XML parsing for user-uploaded Office files (DOCX/XLSX/PPTX) in
+# app/files/content_extraction.py — blocks entity-expansion / XXE.
+defusedxml>=0.7.1
+# Independent structured-response validation; no remote schema retrieval.
+jsonschema==4.26.0
+
+# Owner-only board report export. The deck contains only server-derived
+# aggregate evidence and is streamed in memory; no temporary report file.
+# lxml 6.1.2 was published without a Linux CPython 3.12 wheel; allowing pip to
+# select it makes both CI and the production image fall back to an unavailable
+# libxml2/libxslt source toolchain. Lift this cap only after a compatible wheel
+# exists and the image build gate proves it.
+lxml>=6.1.1,<6.1.2
+python-pptx>=1.0.2,<2
+
+# --- WP-13D — knowledge federation (Simorgh V2) --------------------------------
+# The official HKUDS LightRAG (MIT). Core install is CPU-only — no torch /
+# transformers — pulling networkx, nano-vectordb, tiktoken, numpy, pandas,
+# tenacity (compatible with the <10 pin above), pydantic, pipmaster. It is the
+# real operational federation/retrieval engine (app.knowledge.federation) and
+# executes in blocking CI with a deterministic, network-free embedding/LLM
+# provider; a production model provider is injected without code changes.
+# Microsoft GraphRAG is deliberately NOT a dependency (banned on cost; guarded by
+# tests/ci_hardening/test_no_microsoft_graphrag.py). LightRAG imports `httpx` at
+# import time without declaring it — already satisfied by the httpx pin above.
+lightrag-hku==1.5.6
+
+# R4 uploaded legacy Excel and confidence-gated invoice OCR.
+xlrd==2.0.2
+pytesseract==0.3.13
+pypdfium2==5.15.2

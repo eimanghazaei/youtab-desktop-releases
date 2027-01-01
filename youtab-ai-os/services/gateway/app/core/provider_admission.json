@@ -1,0 +1,62 @@
+{
+  "_comment": "Registry DATA for criteria-based provider admission (ADR-0020 amendment draft). Adding or gating a provider is a data edit here, not a code change. data_class ceiling ordering: CODE_ONLY < INTERNAL < CUSTOMER_DATA < PII. A request whose effective class exceeds a provider's ceiling is DENIED (fail closed). Per-provider criteria booleans must be backed by VERIFIED vendor evidence to exceed CODE_ONLY; unverified defaults to false (fail closed), exactly as the incumbents were never verified under the old hardcoded list.",
+  "providers": [
+    {
+      "provider_id": "youtab-home",
+      "engine": "local Ollama qwen3.5 (display: Youtab Home)",
+      "max_data_class": "PII",
+      "eu_transfer_basis": true,
+      "retention_declared": true,
+      "training_use_declared_off": true,
+      "capabilities_declared": true,
+      "credentials_encrypted_at_rest": true,
+      "verification": "On-prem / tailnet-only: prompts never leave Youtab infrastructure, so no international transfer exists. Deployment fact, not a vendor claim.",
+      "unblock_conditions": []
+    },
+    {
+      "provider_id": "anthropic",
+      "engine": "claude-sonnet-5 (display: Youtab Fast 0.1)",
+      "max_data_class": "CODE_ONLY",
+      "eu_transfer_basis": false,
+      "retention_declared": false,
+      "training_use_declared_off": false,
+      "capabilities_declared": true,
+      "credentials_encrypted_at_rest": true,
+      "verification": "PENDING: Anthropic DPA/SCC, retention, and no-training-on-API-inputs terms are NOT verified in-session, so all default to false (fail closed). Anthropic publishes a DPA + SCCs, so this is readily unblockable once fetched and recorded. CODE_ONLY is sufficient for the cache proof (synthetic prompts).",
+      "unblock_conditions": [
+        "Fetch + record Anthropic DPA/SCC + retention + no-training terms (raise ceiling per what they permit)",
+        "Owner egress/locality policy (separate, orthogonal gate — still pending)"
+      ]
+    },
+    {
+      "provider_id": "openai",
+      "engine": "GPT (dead stub at c0c54a0; allowlisted by old ADR-0020)",
+      "max_data_class": "CODE_ONLY",
+      "eu_transfer_basis": false,
+      "retention_declared": false,
+      "training_use_declared_off": false,
+      "capabilities_declared": true,
+      "credentials_encrypted_at_rest": true,
+      "verification": "PENDING: OpenAI DPA/SCC/retention/training terms not verified in-session -> false (fail closed). Grandfathered by the old hardcoded list without criteria verification; under the criteria regime it must be verified like any provider.",
+      "unblock_conditions": [
+        "Fetch + record OpenAI DPA/SCC + retention + no-training terms",
+        "Owner egress/locality policy (separate gate)"
+      ]
+    },
+    {
+      "provider_id": "kimi-k3",
+      "engine": "Moonshot Kimi K3, 2.8T MoE, 1M ctx, OpenAI-compatible at api.moonshot.ai/v1 (display: Youtab Coder 0.1)",
+      "max_data_class": "CODE_ONLY",
+      "eu_transfer_basis": false,
+      "retention_declared": false,
+      "training_use_declared_off": false,
+      "capabilities_declared": true,
+      "credentials_encrypted_at_rest": true,
+      "verification": "Verified research session 2026-07-23: controller Moonshot AI PTE. LTD. (Singapore) but Chinese parent; independent analyses report possible processing in China, a jurisdiction with NO EU adequacy decision. No published SCC, no GDPR DPO contact, no DPA/BAA program. Training-use ambiguous across current API docs vs older ToS. Pricing $0.30/M cache-hit in, $3/M miss in, $15/M out. Open weights promised 2026-07-27, not yet public. Self-hosting is not near-term: ~1.4TB VRAM @4-bit / ~5.6TB FP16, 64+ accelerators — out of reach of current infra (GPU-less VPS + MacBook).",
+      "unblock_conditions": [
+        "(a) Written SCC/DPA + GDPR DPO contact obtained directly from Moonshot, OR",
+        "(b) Open weights released AND run inside the EU / self-hosted (no prompt leaves our infra) — currently blocked by hardware reality above"
+      ]
+    }
+  ]
+}

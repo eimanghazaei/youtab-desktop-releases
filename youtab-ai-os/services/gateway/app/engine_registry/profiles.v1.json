@@ -1,0 +1,250 @@
+{
+  "schema_version": "1.0.0",
+  "catalogue_version": "1.1.5",
+  "revision": 7,
+  "generated_at": "2026-08-08T15:50:48.578854Z",
+  "previous_digest": "5b09634fbf10622e640979776ac1815735b03e631b068ee6663caca8d4d47962",
+  "one_brain": true,
+  "selection_authority": "one_brain",
+  "binding_authority": "versioned_engine_bindings",
+  "physical_inventory_authority": "versioned_engine_registry",
+  "profiles": [
+    {
+      "profile_id": "alpha.v06",
+      "display_name": "Alpha",
+      "display_version": "v0.6",
+      "public_label": "Alpha v0.6",
+      "role": "reasoning",
+      "state": "enabled",
+      "sovereignty": {
+        "deployment_scope": "cloud_permitted",
+        "data_egress_permitted": true,
+        "permitted_regions": []
+      },
+      "policies": {
+        "cost_policy_ref": "cost:cloud/metered-high",
+        "quality_policy_ref": "quality:tier/reasoning-advanced"
+      },
+      "bindings": [
+        {
+          "binding_version": 1,
+          "primary_engine_id": "deepseek.v4_pro",
+          "alternate_engine_ids": [],
+          "effective_at": "2026-08-01T21:11:16.240221Z",
+          "rollback_to_binding_version": null,
+          "audit_ref": "owner/deepseek-registration-2026-08-01"
+        }
+      ],
+      "current_binding_version": 1,
+      "provenance": {
+        "source": "owner_control_plane",
+        "source_ref": "docs/adr/0020-youtab-product-identity-two-tier-architecture.md",
+        "recorded_at": "2026-08-01T00:00:00Z"
+      }
+    },
+    {
+      "profile_id": "amour.v03",
+      "display_name": "Amour",
+      "display_version": "v0.3",
+      "public_label": "Amour v0.3",
+      "role": "conversational",
+      "state": "enabled",
+      "sovereignty": {
+        "deployment_scope": "cloud_permitted",
+        "data_egress_permitted": true,
+        "permitted_regions": []
+      },
+      "policies": {
+        "cost_policy_ref": "cost:cloud/metered-low",
+        "quality_policy_ref": "quality:tier/conversational-baseline"
+      },
+      "bindings": [
+        {
+          "binding_version": 1,
+          "primary_engine_id": "deepseek.v4_flash",
+          "alternate_engine_ids": [],
+          "effective_at": "2026-08-01T21:11:15.969346Z",
+          "rollback_to_binding_version": null,
+          "audit_ref": "owner/deepseek-registration-2026-08-01"
+        }
+      ],
+      "current_binding_version": 1,
+      "provenance": {
+        "source": "owner_control_plane",
+        "source_ref": "docs/adr/0020-youtab-product-identity-two-tier-architecture.md",
+        "recorded_at": "2026-08-01T00:00:00Z"
+      }
+    },
+    {
+      "profile_id": "eco.v01",
+      "display_name": "Eco",
+      "display_version": "v.01",
+      "public_label": "Eco v.01",
+      "role": "economy",
+      "state": "enabled",
+      "sovereignty": {
+        "deployment_scope": "local_only",
+        "data_egress_permitted": false,
+        "permitted_regions": [
+          "local"
+        ]
+      },
+      "policies": {
+        "cost_policy_ref": "cost:local/unmetered",
+        "quality_policy_ref": "quality:tier/economy-baseline"
+      },
+      "bindings": [
+        {
+          "binding_version": 1,
+          "primary_engine_id": "ollama.qwen3_5_9b",
+          "alternate_engine_ids": [
+            "ollama.qwen2.5-32b",
+            "ollama.qwen3-30b-a3b",
+            "vllm.qwen3-30b-a3b"
+          ],
+          "effective_at": "2026-08-01T00:00:00Z",
+          "rollback_to_binding_version": null,
+          "audit_ref": "docs/adr/0020-youtab-product-identity-two-tier-architecture.md"
+        }
+      ],
+      "current_binding_version": 1,
+      "provenance": {
+        "source": "legacy_code_migration",
+        "source_ref": "registry.v1.json:legacy_projection.product_alias",
+        "recorded_at": "2026-08-01T00:00:00Z"
+      }
+    },
+    {
+      "profile_id": "homa",
+      "display_name": "Homa",
+      "display_version": null,
+      "public_label": "Homa",
+      "role": "vision",
+      "state": "enabled",
+      "sovereignty": {
+        "deployment_scope": "cloud_permitted",
+        "data_egress_permitted": true,
+        "permitted_regions": []
+      },
+      "policies": {
+        "cost_policy_ref": "cost:cloud/metered-low",
+        "quality_policy_ref": "quality:tier/vision-baseline"
+      },
+      "bindings": [
+        {
+          "binding_version": 1,
+          "primary_engine_id": "zai.glm_4_6v_flash",
+          "alternate_engine_ids": [],
+          "effective_at": "2026-08-01T00:00:00Z",
+          "rollback_to_binding_version": null,
+          "audit_ref": "docs/adr/0020-youtab-product-identity-two-tier-architecture.md"
+        },
+        {
+          "binding_version": 2,
+          "primary_engine_id": "openai.gpt_4o",
+          "alternate_engine_ids": [],
+          "effective_at": "2026-08-08T15:50:48.577836Z",
+          "rollback_to_binding_version": 1,
+          "audit_ref": "owner/zai-decommission-2026-08-08"
+        }
+      ],
+      "current_binding_version": 2,
+      "provenance": {
+        "source": "legacy_code_migration",
+        "source_ref": "registry.v1.json:legacy_projection.product_alias",
+        "recorded_at": "2026-08-01T00:00:00Z"
+      }
+    },
+    {
+      "profile_id": "homa.v09",
+      "display_name": "Homa",
+      "display_version": "v0.9",
+      "public_label": "Homa v0.9",
+      "role": "vision",
+      "state": "inactive",
+      "sovereignty": {
+        "deployment_scope": "cloud_permitted",
+        "data_egress_permitted": true,
+        "permitted_regions": []
+      },
+      "policies": {
+        "cost_policy_ref": "cost:cloud/metered-low",
+        "quality_policy_ref": "quality:tier/vision-advanced"
+      },
+      "bindings": [],
+      "current_binding_version": null,
+      "provenance": {
+        "source": "owner_control_plane",
+        "source_ref": "docs/adr/0020-youtab-product-identity-two-tier-architecture.md",
+        "recorded_at": "2026-08-01T00:00:00Z"
+      }
+    },
+    {
+      "profile_id": "pirouz.v20",
+      "display_name": "Pirouz",
+      "display_version": "v2.0",
+      "public_label": "Pirouz v2.0",
+      "role": "reasoning",
+      "state": "enabled",
+      "sovereignty": {
+        "deployment_scope": "cloud_permitted",
+        "data_egress_permitted": true,
+        "permitted_regions": []
+      },
+      "policies": {
+        "cost_policy_ref": "cost:cloud/metered-high",
+        "quality_policy_ref": "quality:tier/reasoning-baseline"
+      },
+      "bindings": [
+        {
+          "binding_version": 1,
+          "primary_engine_id": "moonshot.kimi_k3",
+          "alternate_engine_ids": [
+            "zai.glm_5_2"
+          ],
+          "effective_at": "2026-08-01T00:00:00Z",
+          "rollback_to_binding_version": null,
+          "audit_ref": "docs/adr/0020-youtab-product-identity-two-tier-architecture.md"
+        },
+        {
+          "binding_version": 2,
+          "primary_engine_id": "moonshot.kimi_k3",
+          "alternate_engine_ids": [],
+          "effective_at": "2026-08-08T15:50:48.578833Z",
+          "rollback_to_binding_version": 1,
+          "audit_ref": "owner/zai-decommission-2026-08-08"
+        }
+      ],
+      "current_binding_version": 2,
+      "provenance": {
+        "source": "legacy_code_migration",
+        "source_ref": "registry.v1.json:legacy_projection.product_alias",
+        "recorded_at": "2026-08-01T00:00:00Z"
+      }
+    },
+    {
+      "profile_id": "pirouz.v30",
+      "display_name": "Pirouz",
+      "display_version": "v3",
+      "public_label": "Pirouz v3",
+      "role": "reasoning",
+      "state": "inactive",
+      "sovereignty": {
+        "deployment_scope": "cloud_permitted",
+        "data_egress_permitted": true,
+        "permitted_regions": []
+      },
+      "policies": {
+        "cost_policy_ref": "cost:cloud/metered-high",
+        "quality_policy_ref": "quality:tier/reasoning-advanced"
+      },
+      "bindings": [],
+      "current_binding_version": null,
+      "provenance": {
+        "source": "owner_control_plane",
+        "source_ref": "docs/adr/0020-youtab-product-identity-two-tier-architecture.md",
+        "recorded_at": "2026-08-01T00:00:00Z"
+      }
+    }
+  ]
+}

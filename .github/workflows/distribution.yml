@@ -28,24 +28,16 @@ jobs:
                   return json.load(reply)
           if api("")["pull_request_creation_policy"] != "collaborators_only":
               raise SystemExit("Unexpected pull request policy")
-          tree = api("/git/trees/" + os.environ["GITHUB_SHA"] + "?recursive=1")
-          if tree["truncated"] or any(x["type"] != "tree" and x["path"] not in
-              {"README.md", ".github/workflows/distribution.yml"} for x in tree["tree"]):
-              raise SystemExit("Unexpected repository content")
-          if os.environ["GITHUB_EVENT_NAME"] == "release":
-              with open(os.environ["GITHUB_EVENT_PATH"]) as fh:
-                  release = json.load(fh)["release"]
-              assets = release["assets"]
-              for suffix in (".exe", ".dmg"):
-                  if not any(a["name"].endswith(suffix) for a in assets):
-                      raise SystemExit("Missing platform installer")
-              for a in assets:
-                  if not a["size"] or not re.fullmatch("sha256:[a-f0-9]{64}", a.get("digest") or ""):
-                      raise SystemExit("Missing asset integrity metadata")
-                  digest = hashlib.sha256()
-                  with urllib.request.urlopen(a["browser_download_url"], timeout=120) as stream:
-                      for block in iter(lambda: stream.read(1048576), b""):
-                          digest.update(block)
-                  if "sha256:" + digest.hexdigest() != a["digest"]:
-                      raise SystemExit("Digest mismatch")
+          if os.environ["GITHUB_REF"] != "refs/heads/source/desktop-0.22.12":
+              raise SystemExit("Source snapshot cannot publish releases")
+          tree = api("/git/trees/" + os.environ["GITHUB_SHA"])
+          expected = {'Youtab-Agent-Runtime': 'aa3e993324e0cfc6d672f88d5e25fba4e846c5d2', 'youtab-ai-os': 'bf7d48a352b63ce3f09229c65617414f87785ec1'}
+          if tree["truncated"] or {x["path"] for x in tree["tree"]} != set(expected) | {"README.md", ".github"}:
+              raise SystemExit("Unexpected source snapshot layout")
+          for item in tree["tree"]:
+              if item["path"] in expected and item["sha"] != expected[item["path"]]:
+                  raise SystemExit("Unreviewed source tree")
+          metadata = api("/git/trees/" + next(x["sha"] for x in tree["tree"] if x["path"] == ".github") + "?recursive=1")
+          if metadata["truncated"] or {x["path"] for x in metadata["tree"]} != {"workflows", "workflows/distribution.yml"}:
+              raise SystemExit("Unexpected automation")
           PY

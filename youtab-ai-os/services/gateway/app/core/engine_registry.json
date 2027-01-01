@@ -1,0 +1,81 @@
+{
+  "engines": [
+    {
+      "engine_id": "eco",
+      "display_name": "Eco v.01",
+      "tier_constant": "YOUTAB_PRO",
+      "provider_id": "youtab-home",
+      "model_identifier": "qwen3.5:9b",
+      "endpoint": "http://127.0.0.1:11434",
+      "auth_env_var": null,
+      "capability_declaration": {
+        "context_ceiling": 131072,
+        "caching": false,
+        "tools": true
+      },
+      "introduction": "I am Eco v.01, the on-device engine. I run locally, so your data never leaves your infrastructure.",
+      "admin_enabled": true,
+      "lifecycle_state": "active",
+      "created_at": "2026-07-26T17:29:27.672932+00:00",
+      "updated_at": "2026-07-26T17:29:27.672941+00:00",
+      "audit": []
+    },
+    {
+      "engine_id": "fast",
+      "display_name": "Fast v.01",
+      "tier_constant": "YOUTAB_CORE_FAST",
+      "provider_id": "anthropic",
+      "model_identifier": "claude-sonnet-5",
+      "endpoint": "https://api.anthropic.com",
+      "auth_env_var": "ANTHROPIC_API_KEY",
+      "capability_declaration": {
+        "context_ceiling": 1000000,
+        "caching": true,
+        "tools": true
+      },
+      "introduction": "I am Fast v.01, tuned for quick, high-quality answers.",
+      "admin_enabled": false,
+      "lifecycle_state": "active",
+      "created_at": "2026-07-26T17:29:27.672944+00:00",
+      "updated_at": "2026-07-26T17:29:27.672946+00:00",
+      "audit": []
+    },
+    {
+      "engine_id": "coder",
+      "display_name": "Coder v.01",
+      "tier_constant": "YOUTAB_CODER",
+      "provider_id": "kimi-k3",
+      "model_identifier": "kimi-k3",
+      "endpoint": "https://api.moonshot.ai/v1",
+      "auth_env_var": "MOONSHOT_API_KEY",
+      "capability_declaration": {
+        "context_ceiling": 1000000,
+        "caching": true,
+        "tools": true
+      },
+      "introduction": "I am Coder v.01, specialised for code generation and review.",
+      "admin_enabled": false,
+      "lifecycle_state": "active",
+      "created_at": "2026-07-26T17:29:27.672947+00:00",
+      "updated_at": "2026-07-26T17:29:27.672949+00:00",
+      "audit": []
+    },
+    {
+      "engine_id": "reasoning",
+      "display_name": "youtab-reasoning",
+      "tier_constant": "YOUTAB_REASONING",
+      "provider_id": null,
+      "model_identifier": null,
+      "endpoint": null,
+      "auth_env_var": null,
+      "capability_declaration": {},
+      "introduction": "",
+      "admin_enabled": false,
+      "lifecycle_state": "unbound",
+      "created_at": "2026-07-26T17:29:27.672950+00:00",
+      "updated_at": "2026-07-26T17:29:27.672951+00:00",
+      "audit": []
+    }
+  ],
+  "tier_removal_authorizations": []
+}

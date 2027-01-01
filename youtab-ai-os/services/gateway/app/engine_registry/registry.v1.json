@@ -1,0 +1,2084 @@
+{
+  "schema_version": "1.0.0",
+  "registry_version": "1.3.4",
+  "revision": 17,
+  "generated_at": "2026-12-24T17:29:41.199422Z",
+  "previous_digest": "9510bd6ddb3ad59b2e39f482e9303bbbb038ad515aef180333d552387d91fafe",
+  "inventory_authority": "versioned_engine_registry",
+  "one_brain": true,
+  "providers": [
+    {
+      "provider_id": "anthropic",
+      "display_name": "anthropic",
+      "provider_type": "external",
+      "authorization": {
+        "status": "legacy_unverified",
+        "owner_identity": null,
+        "authorization_ref": null,
+        "authorized_at": null
+      },
+      "disclosure": {
+        "complete": false,
+        "provider_processing": "external processing legacy fact not yet attested",
+        "data_egress": true,
+        "endpoint_and_subprocessor": "not recorded",
+        "residency": "not recorded",
+        "retention": "not recorded",
+        "training_on_inputs": "not recorded",
+        "evidence_refs": []
+      },
+      "provenance": {
+        "source": "legacy_code_migration",
+        "source_ref": "app/cognitive/model_router/models.py",
+        "recorded_at": "2026-07-24T00:00:00Z"
+      },
+      "legacy_projection": null
+    },
+    {
+      "provider_id": "deepseek",
+      "display_name": "deepseek",
+      "provider_type": "external",
+      "authorization": {
+        "status": "legacy_unverified",
+        "owner_identity": null,
+        "authorization_ref": null,
+        "authorized_at": null
+      },
+      "disclosure": {
+        "complete": false,
+        "provider_processing": "external processing; owner-funded account, attestation pending",
+        "data_egress": true,
+        "endpoint_and_subprocessor": "not recorded",
+        "residency": "not recorded",
+        "retention": "not recorded",
+        "training_on_inputs": "not recorded",
+        "evidence_refs": []
+      },
+      "provenance": {
+        "source": "owner_control_plane",
+        "source_ref": "owner/deepseek-registration-2026-08-01",
+        "recorded_at": "2026-08-01T00:00:00Z"
+      },
+      "legacy_projection": null
+    },
+    {
+      "provider_id": "moonshot",
+      "display_name": "moonshot",
+      "provider_type": "external",
+      "authorization": {
+        "status": "legacy_unverified",
+        "owner_identity": null,
+        "authorization_ref": null,
+        "authorized_at": null
+      },
+      "disclosure": {
+        "complete": false,
+        "provider_processing": "external processing; owner-funded account, attestation pending",
+        "data_egress": true,
+        "endpoint_and_subprocessor": "not recorded",
+        "residency": "not recorded",
+        "retention": "not recorded",
+        "training_on_inputs": "not recorded",
+        "evidence_refs": []
+      },
+      "provenance": {
+        "source": "owner_control_plane",
+        "source_ref": "owner/kimi-tier-registration-2026-07-26",
+        "recorded_at": "2026-07-26T00:00:00Z"
+      },
+      "legacy_projection": null
+    },
+    {
+      "provider_id": "ollama",
+      "display_name": "ollama",
+      "provider_type": "local_cpu",
+      "authorization": {
+        "status": "legacy_unverified",
+        "owner_identity": null,
+        "authorization_ref": null,
+        "authorized_at": null
+      },
+      "disclosure": {
+        "complete": false,
+        "provider_processing": "local runtime legacy fact not yet attested",
+        "data_egress": false,
+        "endpoint_and_subprocessor": "local runtime",
+        "residency": "local environment",
+        "retention": "not recorded",
+        "training_on_inputs": "not recorded",
+        "evidence_refs": []
+      },
+      "provenance": {
+        "source": "legacy_code_migration",
+        "source_ref": "app/cognitive/model_router/models.py",
+        "recorded_at": "2026-07-24T00:00:00Z"
+      },
+      "legacy_projection": {
+        "orchestrator_order": 20,
+        "provider_type": "local_cpu",
+        "priority": 20,
+        "cost_score": 20,
+        "public_order": 2
+      }
+    },
+    {
+      "provider_id": "openai",
+      "display_name": "openai",
+      "provider_type": "external",
+      "authorization": {
+        "status": "legacy_unverified",
+        "owner_identity": null,
+        "authorization_ref": null,
+        "authorized_at": null
+      },
+      "disclosure": {
+        "complete": false,
+        "provider_processing": "external processing legacy fact not yet attested",
+        "data_egress": true,
+        "endpoint_and_subprocessor": "not recorded",
+        "residency": "not recorded",
+        "retention": "not recorded",
+        "training_on_inputs": "not recorded",
+        "evidence_refs": []
+      },
+      "provenance": {
+        "source": "legacy_code_migration",
+        "source_ref": "app/cognitive/model_router/models.py",
+        "recorded_at": "2026-07-24T00:00:00Z"
+      },
+      "legacy_projection": {
+        "orchestrator_order": 30,
+        "provider_type": "external",
+        "priority": 50,
+        "cost_score": 70,
+        "public_order": 1
+      }
+    },
+    {
+      "provider_id": "self_hosted",
+      "display_name": "self_hosted",
+      "provider_type": "local_gpu",
+      "authorization": {
+        "status": "legacy_unverified",
+        "owner_identity": null,
+        "authorization_ref": null,
+        "authorized_at": null
+      },
+      "disclosure": {
+        "complete": false,
+        "provider_processing": "legacy fact not yet attested",
+        "data_egress": false,
+        "endpoint_and_subprocessor": "not recorded",
+        "residency": "not recorded",
+        "retention": "not recorded",
+        "training_on_inputs": "not recorded",
+        "evidence_refs": []
+      },
+      "provenance": {
+        "source": "legacy_code_migration",
+        "source_ref": "app/provider_orchestrator/service.py",
+        "recorded_at": "2026-07-24T00:00:00Z"
+      },
+      "legacy_projection": {
+        "orchestrator_order": 10,
+        "provider_type": "local_gpu",
+        "priority": 10,
+        "cost_score": 10,
+        "public_order": null
+      }
+    },
+    {
+      "provider_id": "vllm",
+      "display_name": "vLLM",
+      "provider_type": "runtime",
+      "authorization": {
+        "status": "legacy_unverified",
+        "owner_identity": null,
+        "authorization_ref": null,
+        "authorized_at": null
+      },
+      "disclosure": {
+        "complete": false,
+        "provider_processing": "local runtime declaration not yet attested",
+        "data_egress": false,
+        "endpoint_and_subprocessor": "local runtime",
+        "residency": "local environment",
+        "retention": "not recorded",
+        "training_on_inputs": "not recorded",
+        "evidence_refs": []
+      },
+      "provenance": {
+        "source": "legacy_code_migration",
+        "source_ref": "app/cognitive/model_router/models.py",
+        "recorded_at": "2026-07-24T00:00:00Z"
+      },
+      "legacy_projection": null
+    },
+    {
+      "provider_id": "youtab",
+      "display_name": "youtab",
+      "provider_type": "core",
+      "authorization": {
+        "status": "legacy_unverified",
+        "owner_identity": null,
+        "authorization_ref": null,
+        "authorized_at": null
+      },
+      "disclosure": {
+        "complete": false,
+        "provider_processing": "core placeholder legacy fact not yet attested",
+        "data_egress": false,
+        "endpoint_and_subprocessor": "not recorded",
+        "residency": "not recorded",
+        "retention": "not recorded",
+        "training_on_inputs": "not recorded",
+        "evidence_refs": []
+      },
+      "provenance": {
+        "source": "legacy_code_migration",
+        "source_ref": "app/provider_orchestrator/service.py",
+        "recorded_at": "2026-07-24T00:00:00Z"
+      },
+      "legacy_projection": {
+        "orchestrator_order": 40,
+        "provider_type": "core",
+        "priority": 5,
+        "cost_score": 5,
+        "public_order": 0
+      }
+    }
+  ],
+  "engines": [
+    {
+      "engine_id": "anthropic.claude_haiku_4_5_20251001",
+      "provider_id": "anthropic",
+      "model_id": "claude_haiku_4_5_20251001",
+      "variant": "claude_haiku_4_5_20251001",
+      "family": "anthropic",
+      "adapter_version": "legacy",
+      "owner_authorization": "legacy_unverified",
+      "enabled": true,
+      "deployment_mode": "cloud",
+      "regions": [
+        "provider_managed"
+      ],
+      "data_egress": true,
+      "capabilities": {
+        "context_window": 200000,
+        "modalities": [
+          "text"
+        ],
+        "structured_output": false,
+        "tool_calling": true,
+        "function_calling": false,
+        "native_state": false,
+        "prompt_cache": false,
+        "semantic_streaming": true,
+        "cancellation": false,
+        "retry": false,
+        "usage_accounting": false,
+        "cost_profile": "provider_metered",
+        "extensions": []
+      },
+      "evaluation_status": {
+        "status": "unverified",
+        "suite_id": null,
+        "evidence_ref": null,
+        "evaluated_at": null,
+        "valid_until": null
+      },
+      "approved_routes": [],
+      "policy_evidence_refs": [],
+      "credential_installation": "unknown",
+      "credential_evidence_ref": null,
+      "runtime_activation": "unknown",
+      "runtime_evidence_ref": null,
+      "production_admission": "unknown",
+      "production_evidence_ref": null,
+      "rollback_target": {
+        "registry_version": "1.0.0",
+        "engine_id": "anthropic.claude_haiku_4_5_20251001",
+        "adapter_version": "legacy",
+        "evidence_ref": "migration/wp06/rollback"
+      },
+      "provenance": {
+        "source": "legacy_code_migration",
+        "source_ref": "app/cognitive/model_router/models.py",
+        "recorded_at": "2026-07-24T00:00:00Z"
+      },
+      "legacy_projection": {
+        "capability_matrix_order": 100,
+        "executor_adapter": null,
+        "product_alias": null
+      }
+    },
+    {
+      "engine_id": "anthropic.claude_opus_4_6",
+      "provider_id": "anthropic",
+      "model_id": "claude_opus_4_6",
+      "variant": "claude_opus_4_6",
+      "family": "anthropic",
+      "adapter_version": "legacy",
+      "owner_authorization": "legacy_unverified",
+      "enabled": true,
+      "deployment_mode": "cloud",
+      "regions": [
+        "provider_managed"
+      ],
+      "data_egress": true,
+      "capabilities": {
+        "context_window": 200000,
+        "modalities": [
+          "text"
+        ],
+        "structured_output": false,
+        "tool_calling": true,
+        "function_calling": false,
+        "native_state": false,
+        "prompt_cache": false,
+        "semantic_streaming": true,
+        "cancellation": false,
+        "retry": false,
+        "usage_accounting": false,
+        "cost_profile": "provider_metered",
+        "extensions": []
+      },
+      "evaluation_status": {
+        "status": "unverified",
+        "suite_id": null,
+        "evidence_ref": null,
+        "evaluated_at": null,
+        "valid_until": null
+      },
+      "approved_routes": [],
+      "policy_evidence_refs": [],
+      "credential_installation": "unknown",
+      "credential_evidence_ref": null,
+      "runtime_activation": "unknown",
+      "runtime_evidence_ref": null,
+      "production_admission": "unknown",
+      "production_evidence_ref": null,
+      "rollback_target": {
+        "registry_version": "1.0.0",
+        "engine_id": "anthropic.claude_opus_4_6",
+        "adapter_version": "legacy",
+        "evidence_ref": "migration/wp06/rollback"
+      },
+      "provenance": {
+        "source": "legacy_code_migration",
+        "source_ref": "app/cognitive/model_router/models.py",
+        "recorded_at": "2026-07-24T00:00:00Z"
+      },
+      "legacy_projection": {
+        "capability_matrix_order": 80,
+        "executor_adapter": null,
+        "product_alias": null
+      }
+    },
+    {
+      "engine_id": "anthropic.claude_sonnet_4_6",
+      "provider_id": "anthropic",
+      "model_id": "claude_sonnet_4_6",
+      "variant": "claude_sonnet_4_6",
+      "family": "anthropic",
+      "adapter_version": "legacy",
+      "owner_authorization": "legacy_unverified",
+      "enabled": true,
+      "deployment_mode": "cloud",
+      "regions": [
+        "provider_managed"
+      ],
+      "data_egress": true,
+      "capabilities": {
+        "context_window": 200000,
+        "modalities": [
+          "text"
+        ],
+        "structured_output": false,
+        "tool_calling": true,
+        "function_calling": false,
+        "native_state": false,
+        "prompt_cache": false,
+        "semantic_streaming": true,
+        "cancellation": false,
+        "retry": false,
+        "usage_accounting": false,
+        "cost_profile": "provider_metered",
+        "extensions": []
+      },
+      "evaluation_status": {
+        "status": "unverified",
+        "suite_id": null,
+        "evidence_ref": null,
+        "evaluated_at": null,
+        "valid_until": null
+      },
+      "approved_routes": [],
+      "policy_evidence_refs": [],
+      "credential_installation": "unknown",
+      "credential_evidence_ref": null,
+      "runtime_activation": "unknown",
+      "runtime_evidence_ref": null,
+      "production_admission": "unknown",
+      "production_evidence_ref": null,
+      "rollback_target": {
+        "registry_version": "1.0.0",
+        "engine_id": "anthropic.claude_sonnet_4_6",
+        "adapter_version": "legacy",
+        "evidence_ref": "migration/wp06/rollback"
+      },
+      "provenance": {
+        "source": "legacy_code_migration",
+        "source_ref": "app/cognitive/model_router/models.py",
+        "recorded_at": "2026-07-24T00:00:00Z"
+      },
+      "legacy_projection": {
+        "capability_matrix_order": 90,
+        "executor_adapter": null,
+        "product_alias": null
+      }
+    },
+    {
+      "engine_id": "deepseek.v4_flash",
+      "provider_id": "deepseek",
+      "model_id": "deepseek-v4-flash",
+      "variant": "deepseek-v4-flash",
+      "family": "deepseek",
+      "adapter_version": "openai_compat_v1",
+      "owner_authorization": "legacy_unverified",
+      "enabled": false,
+      "deployment_mode": "cloud",
+      "regions": [
+        "global"
+      ],
+      "data_egress": true,
+      "capabilities": {
+        "context_window": 0,
+        "modalities": [
+          "text"
+        ],
+        "structured_output": false,
+        "tool_calling": false,
+        "function_calling": false,
+        "native_state": false,
+        "prompt_cache": true,
+        "semantic_streaming": false,
+        "cancellation": false,
+        "retry": false,
+        "usage_accounting": true,
+        "cost_profile": "metered_external",
+        "extensions": []
+      },
+      "evaluation_status": {
+        "status": "unverified",
+        "suite_id": null,
+        "evidence_ref": null,
+        "evaluated_at": null,
+        "valid_until": null
+      },
+      "approved_routes": [],
+      "policy_evidence_refs": [],
+      "credential_installation": "unknown",
+      "credential_evidence_ref": null,
+      "runtime_activation": "unknown",
+      "runtime_evidence_ref": null,
+      "production_admission": "unknown",
+      "production_evidence_ref": null,
+      "rollback_target": {
+        "registry_version": "1.2.1",
+        "engine_id": "deepseek.v4_flash",
+        "adapter_version": "openai_compat_v1",
+        "evidence_ref": "migration/deepseek-tiers/rollback"
+      },
+      "provenance": {
+        "source": "owner_control_plane",
+        "source_ref": "owner/deepseek-registration-2026-08-01",
+        "recorded_at": "2026-08-01T00:00:00Z"
+      },
+      "legacy_projection": {
+        "capability_matrix_order": null,
+        "executor_adapter": "openai_compat",
+        "product_alias": "Amour v0.3"
+      }
+    },
+    {
+      "engine_id": "deepseek.v4_pro",
+      "provider_id": "deepseek",
+      "model_id": "deepseek-v4-pro",
+      "variant": "deepseek-v4-pro",
+      "family": "deepseek",
+      "adapter_version": "openai_compat_v1",
+      "owner_authorization": "legacy_unverified",
+      "enabled": false,
+      "deployment_mode": "cloud",
+      "regions": [
+        "global"
+      ],
+      "data_egress": true,
+      "capabilities": {
+        "context_window": 0,
+        "modalities": [
+          "text"
+        ],
+        "structured_output": false,
+        "tool_calling": false,
+        "function_calling": false,
+        "native_state": false,
+        "prompt_cache": true,
+        "semantic_streaming": false,
+        "cancellation": false,
+        "retry": false,
+        "usage_accounting": true,
+        "cost_profile": "metered_external",
+        "extensions": []
+      },
+      "evaluation_status": {
+        "status": "unverified",
+        "suite_id": null,
+        "evidence_ref": null,
+        "evaluated_at": null,
+        "valid_until": null
+      },
+      "approved_routes": [],
+      "policy_evidence_refs": [],
+      "credential_installation": "unknown",
+      "credential_evidence_ref": null,
+      "runtime_activation": "unknown",
+      "runtime_evidence_ref": null,
+      "production_admission": "unknown",
+      "production_evidence_ref": null,
+      "rollback_target": {
+        "registry_version": "1.2.2",
+        "engine_id": "deepseek.v4_pro",
+        "adapter_version": "openai_compat_v1",
+        "evidence_ref": "migration/deepseek-tiers/rollback"
+      },
+      "provenance": {
+        "source": "owner_control_plane",
+        "source_ref": "owner/deepseek-registration-2026-08-01",
+        "recorded_at": "2026-08-01T00:00:00Z"
+      },
+      "legacy_projection": {
+        "capability_matrix_order": null,
+        "executor_adapter": "openai_compat",
+        "product_alias": "Alpha v0.6"
+      }
+    },
+    {
+      "engine_id": "moonshot.kimi_k2_7_code",
+      "provider_id": "moonshot",
+      "model_id": "kimi-k2.7-code",
+      "variant": "kimi-k2.7-code",
+      "family": "glm",
+      "adapter_version": "openai_compat_v1",
+      "owner_authorization": "legacy_unverified",
+      "enabled": false,
+      "deployment_mode": "cloud",
+      "regions": [
+        "global"
+      ],
+      "data_egress": true,
+      "capabilities": {
+        "context_window": 262144,
+        "modalities": [
+          "text"
+        ],
+        "structured_output": false,
+        "tool_calling": false,
+        "function_calling": false,
+        "native_state": false,
+        "prompt_cache": false,
+        "semantic_streaming": true,
+        "cancellation": false,
+        "retry": false,
+        "usage_accounting": true,
+        "cost_profile": "metered_external",
+        "extensions": []
+      },
+      "evaluation_status": {
+        "status": "unverified",
+        "suite_id": null,
+        "evidence_ref": null,
+        "evaluated_at": null,
+        "valid_until": null
+      },
+      "approved_routes": [],
+      "policy_evidence_refs": [],
+      "credential_installation": "unknown",
+      "credential_evidence_ref": null,
+      "runtime_activation": "unknown",
+      "runtime_evidence_ref": null,
+      "production_admission": "unknown",
+      "production_evidence_ref": null,
+      "rollback_target": {
+        "registry_version": "1.1.0",
+        "engine_id": "moonshot.kimi_k2_7_code",
+        "adapter_version": "openai_compat_v1",
+        "evidence_ref": "migration/kimi-tiers/rollback"
+      },
+      "provenance": {
+        "source": "owner_control_plane",
+        "source_ref": "owner/kimi-tier-registration-2026-07-26",
+        "recorded_at": "2026-07-26T00:00:00Z"
+      },
+      "legacy_projection": {
+        "capability_matrix_order": null,
+        "executor_adapter": "openai_compat",
+        "product_alias": "Coder v.01"
+      }
+    },
+    {
+      "engine_id": "moonshot.kimi_k2_7_code_highspeed",
+      "provider_id": "moonshot",
+      "model_id": "kimi-k2.7-code-highspeed",
+      "variant": "kimi-k2.7-code-highspeed",
+      "family": "glm",
+      "adapter_version": "openai_compat_v1",
+      "owner_authorization": "legacy_unverified",
+      "enabled": false,
+      "deployment_mode": "cloud",
+      "regions": [
+        "global"
+      ],
+      "data_egress": true,
+      "capabilities": {
+        "context_window": 262144,
+        "modalities": [
+          "text"
+        ],
+        "structured_output": false,
+        "tool_calling": false,
+        "function_calling": false,
+        "native_state": false,
+        "prompt_cache": false,
+        "semantic_streaming": true,
+        "cancellation": false,
+        "retry": false,
+        "usage_accounting": true,
+        "cost_profile": "metered_external",
+        "extensions": []
+      },
+      "evaluation_status": {
+        "status": "unverified",
+        "suite_id": null,
+        "evidence_ref": null,
+        "evaluated_at": null,
+        "valid_until": null
+      },
+      "approved_routes": [],
+      "policy_evidence_refs": [],
+      "credential_installation": "unknown",
+      "credential_evidence_ref": null,
+      "runtime_activation": "unknown",
+      "runtime_evidence_ref": null,
+      "production_admission": "unknown",
+      "production_evidence_ref": null,
+      "rollback_target": {
+        "registry_version": "1.1.0",
+        "engine_id": "moonshot.kimi_k2_7_code_highspeed",
+        "adapter_version": "openai_compat_v1",
+        "evidence_ref": "migration/kimi-tiers/rollback"
+      },
+      "provenance": {
+        "source": "owner_control_plane",
+        "source_ref": "owner/kimi-tier-registration-2026-07-26",
+        "recorded_at": "2026-07-26T00:00:00Z"
+      },
+      "legacy_projection": {
+        "capability_matrix_order": null,
+        "executor_adapter": "openai_compat",
+        "product_alias": "Fast v.01"
+      }
+    },
+    {
+      "engine_id": "moonshot.kimi_k3",
+      "provider_id": "moonshot",
+      "model_id": "kimi-k3",
+      "variant": "kimi-k3",
+      "family": "glm",
+      "adapter_version": "openai_compat_v1",
+      "owner_authorization": "legacy_unverified",
+      "enabled": false,
+      "deployment_mode": "cloud",
+      "regions": [
+        "global"
+      ],
+      "data_egress": true,
+      "capabilities": {
+        "context_window": 1048576,
+        "modalities": [
+          "text"
+        ],
+        "structured_output": false,
+        "tool_calling": false,
+        "function_calling": false,
+        "native_state": false,
+        "prompt_cache": false,
+        "semantic_streaming": true,
+        "cancellation": false,
+        "retry": false,
+        "usage_accounting": true,
+        "cost_profile": "metered_external",
+        "extensions": []
+      },
+      "evaluation_status": {
+        "status": "unverified",
+        "suite_id": null,
+        "evidence_ref": null,
+        "evaluated_at": null,
+        "valid_until": null
+      },
+      "approved_routes": [],
+      "policy_evidence_refs": [],
+      "credential_installation": "unknown",
+      "credential_evidence_ref": null,
+      "runtime_activation": "unknown",
+      "runtime_evidence_ref": null,
+      "production_admission": "unknown",
+      "production_evidence_ref": null,
+      "rollback_target": {
+        "registry_version": "1.1.0",
+        "engine_id": "moonshot.kimi_k3",
+        "adapter_version": "openai_compat_v1",
+        "evidence_ref": "migration/kimi-tiers/rollback"
+      },
+      "provenance": {
+        "source": "owner_control_plane",
+        "source_ref": "owner/kimi-tier-registration-2026-07-26",
+        "recorded_at": "2026-07-26T00:00:00Z"
+      },
+      "legacy_projection": {
+        "capability_matrix_order": null,
+        "executor_adapter": "openai_compat",
+        "product_alias": "Pirouz v2.0"
+      }
+    },
+    {
+      "engine_id": "ollama.deepseek-r1-32b",
+      "provider_id": "ollama",
+      "model_id": "deepseek-r1:32b",
+      "variant": "deepseek-r1:32b",
+      "family": "qwen",
+      "adapter_version": "legacy",
+      "owner_authorization": "legacy_unverified",
+      "enabled": true,
+      "deployment_mode": "local",
+      "regions": [
+        "local"
+      ],
+      "data_egress": false,
+      "capabilities": {
+        "context_window": 32768,
+        "modalities": [
+          "text"
+        ],
+        "structured_output": false,
+        "tool_calling": false,
+        "function_calling": false,
+        "native_state": false,
+        "prompt_cache": false,
+        "semantic_streaming": true,
+        "cancellation": false,
+        "retry": false,
+        "usage_accounting": false,
+        "cost_profile": "local_unmetered",
+        "extensions": []
+      },
+      "evaluation_status": {
+        "status": "unverified",
+        "suite_id": null,
+        "evidence_ref": null,
+        "evaluated_at": null,
+        "valid_until": null
+      },
+      "approved_routes": [],
+      "policy_evidence_refs": [],
+      "credential_installation": "unknown",
+      "credential_evidence_ref": null,
+      "runtime_activation": "unknown",
+      "runtime_evidence_ref": null,
+      "production_admission": "unknown",
+      "production_evidence_ref": null,
+      "rollback_target": {
+        "registry_version": "1.0.0",
+        "engine_id": "ollama.deepseek-r1-32b",
+        "adapter_version": "legacy",
+        "evidence_ref": "migration/wp06/rollback"
+      },
+      "provenance": {
+        "source": "legacy_code_migration",
+        "source_ref": "app/youtab_chat/model_registry.py",
+        "recorded_at": "2026-07-24T00:00:00Z"
+      },
+      "legacy_projection": {
+        "capability_matrix_order": null,
+        "executor_adapter": null,
+        "product_alias": "youtab-reasoning"
+      }
+    },
+    {
+      "engine_id": "ollama.deepseek-r1-8b",
+      "provider_id": "ollama",
+      "model_id": "deepseek-r1:8b",
+      "variant": "deepseek-r1:8b",
+      "family": "qwen",
+      "adapter_version": "legacy",
+      "owner_authorization": "legacy_unverified",
+      "enabled": true,
+      "deployment_mode": "local",
+      "regions": [
+        "local"
+      ],
+      "data_egress": false,
+      "capabilities": {
+        "context_window": 32768,
+        "modalities": [
+          "text"
+        ],
+        "structured_output": false,
+        "tool_calling": false,
+        "function_calling": false,
+        "native_state": false,
+        "prompt_cache": false,
+        "semantic_streaming": true,
+        "cancellation": false,
+        "retry": false,
+        "usage_accounting": false,
+        "cost_profile": "local_unmetered",
+        "extensions": []
+      },
+      "evaluation_status": {
+        "status": "unverified",
+        "suite_id": null,
+        "evidence_ref": null,
+        "evaluated_at": null,
+        "valid_until": null
+      },
+      "approved_routes": [],
+      "policy_evidence_refs": [],
+      "credential_installation": "unknown",
+      "credential_evidence_ref": null,
+      "runtime_activation": "unknown",
+      "runtime_evidence_ref": null,
+      "production_admission": "unknown",
+      "production_evidence_ref": null,
+      "rollback_target": {
+        "registry_version": "1.0.0",
+        "engine_id": "ollama.deepseek-r1-8b",
+        "adapter_version": "legacy",
+        "evidence_ref": "migration/wp06/rollback"
+      },
+      "provenance": {
+        "source": "legacy_code_migration",
+        "source_ref": "app/youtab_chat/model_registry.py",
+        "recorded_at": "2026-07-24T00:00:00Z"
+      },
+      "legacy_projection": {
+        "capability_matrix_order": null,
+        "executor_adapter": null,
+        "product_alias": "youtab-reasoning"
+      }
+    },
+    {
+      "engine_id": "ollama.gemma3-12b",
+      "provider_id": "ollama",
+      "model_id": "gemma3:12b",
+      "variant": "gemma3:12b",
+      "family": "google",
+      "adapter_version": "legacy",
+      "owner_authorization": "legacy_unverified",
+      "enabled": true,
+      "deployment_mode": "local",
+      "regions": [
+        "local"
+      ],
+      "data_egress": false,
+      "capabilities": {
+        "context_window": 32768,
+        "modalities": [
+          "text"
+        ],
+        "structured_output": false,
+        "tool_calling": false,
+        "function_calling": false,
+        "native_state": false,
+        "prompt_cache": false,
+        "semantic_streaming": true,
+        "cancellation": false,
+        "retry": false,
+        "usage_accounting": false,
+        "cost_profile": "local_unmetered",
+        "extensions": []
+      },
+      "evaluation_status": {
+        "status": "unverified",
+        "suite_id": null,
+        "evidence_ref": null,
+        "evaluated_at": null,
+        "valid_until": null
+      },
+      "approved_routes": [],
+      "policy_evidence_refs": [],
+      "credential_installation": "unknown",
+      "credential_evidence_ref": null,
+      "runtime_activation": "unknown",
+      "runtime_evidence_ref": null,
+      "production_admission": "unknown",
+      "production_evidence_ref": null,
+      "rollback_target": {
+        "registry_version": "1.0.0",
+        "engine_id": "ollama.gemma3-12b",
+        "adapter_version": "legacy",
+        "evidence_ref": "migration/wp06/rollback"
+      },
+      "provenance": {
+        "source": "legacy_code_migration",
+        "source_ref": "app/youtab_chat/model_registry.py",
+        "recorded_at": "2026-07-24T00:00:00Z"
+      },
+      "legacy_projection": {
+        "capability_matrix_order": null,
+        "executor_adapter": null,
+        "product_alias": "Fast v.01"
+      }
+    },
+    {
+      "engine_id": "ollama.gemma3-4b",
+      "provider_id": "ollama",
+      "model_id": "gemma3:4b",
+      "variant": "gemma3:4b",
+      "family": "google",
+      "adapter_version": "legacy",
+      "owner_authorization": "legacy_unverified",
+      "enabled": true,
+      "deployment_mode": "local",
+      "regions": [
+        "local"
+      ],
+      "data_egress": false,
+      "capabilities": {
+        "context_window": 32768,
+        "modalities": [
+          "text"
+        ],
+        "structured_output": false,
+        "tool_calling": false,
+        "function_calling": false,
+        "native_state": false,
+        "prompt_cache": false,
+        "semantic_streaming": true,
+        "cancellation": false,
+        "retry": false,
+        "usage_accounting": false,
+        "cost_profile": "local_unmetered",
+        "extensions": []
+      },
+      "evaluation_status": {
+        "status": "unverified",
+        "suite_id": null,
+        "evidence_ref": null,
+        "evaluated_at": null,
+        "valid_until": null
+      },
+      "approved_routes": [],
+      "policy_evidence_refs": [],
+      "credential_installation": "unknown",
+      "credential_evidence_ref": null,
+      "runtime_activation": "unknown",
+      "runtime_evidence_ref": null,
+      "production_admission": "unknown",
+      "production_evidence_ref": null,
+      "rollback_target": {
+        "registry_version": "1.0.0",
+        "engine_id": "ollama.gemma3-4b",
+        "adapter_version": "legacy",
+        "evidence_ref": "migration/wp06/rollback"
+      },
+      "provenance": {
+        "source": "legacy_code_migration",
+        "source_ref": "app/youtab_chat/model_registry.py",
+        "recorded_at": "2026-07-24T00:00:00Z"
+      },
+      "legacy_projection": {
+        "capability_matrix_order": null,
+        "executor_adapter": null,
+        "product_alias": "Fast v.01"
+      }
+    },
+    {
+      "engine_id": "ollama.llama3_70b",
+      "provider_id": "ollama",
+      "model_id": "llama3_70b",
+      "variant": "llama3_70b",
+      "family": "llama",
+      "adapter_version": "legacy",
+      "owner_authorization": "legacy_unverified",
+      "enabled": true,
+      "deployment_mode": "local",
+      "regions": [
+        "local"
+      ],
+      "data_egress": false,
+      "capabilities": {
+        "context_window": 131072,
+        "modalities": [
+          "text"
+        ],
+        "structured_output": false,
+        "tool_calling": false,
+        "function_calling": false,
+        "native_state": false,
+        "prompt_cache": false,
+        "semantic_streaming": true,
+        "cancellation": false,
+        "retry": false,
+        "usage_accounting": false,
+        "cost_profile": "local_unmetered",
+        "extensions": []
+      },
+      "evaluation_status": {
+        "status": "unverified",
+        "suite_id": null,
+        "evidence_ref": null,
+        "evaluated_at": null,
+        "valid_until": null
+      },
+      "approved_routes": [],
+      "policy_evidence_refs": [],
+      "credential_installation": "unknown",
+      "credential_evidence_ref": null,
+      "runtime_activation": "unknown",
+      "runtime_evidence_ref": null,
+      "production_admission": "unknown",
+      "production_evidence_ref": null,
+      "rollback_target": {
+        "registry_version": "1.0.0",
+        "engine_id": "ollama.llama3_70b",
+        "adapter_version": "legacy",
+        "evidence_ref": "migration/wp06/rollback"
+      },
+      "provenance": {
+        "source": "legacy_code_migration",
+        "source_ref": "app/cognitive/model_router/models.py",
+        "recorded_at": "2026-07-24T00:00:00Z"
+      },
+      "legacy_projection": {
+        "capability_matrix_order": 10,
+        "executor_adapter": null,
+        "product_alias": null
+      }
+    },
+    {
+      "engine_id": "ollama.mistral_7b",
+      "provider_id": "ollama",
+      "model_id": "mistral_7b",
+      "variant": "mistral_7b",
+      "family": "mistral",
+      "adapter_version": "legacy",
+      "owner_authorization": "legacy_unverified",
+      "enabled": true,
+      "deployment_mode": "local",
+      "regions": [
+        "local"
+      ],
+      "data_egress": false,
+      "capabilities": {
+        "context_window": 32768,
+        "modalities": [
+          "text"
+        ],
+        "structured_output": false,
+        "tool_calling": false,
+        "function_calling": false,
+        "native_state": false,
+        "prompt_cache": false,
+        "semantic_streaming": true,
+        "cancellation": false,
+        "retry": false,
+        "usage_accounting": false,
+        "cost_profile": "local_unmetered",
+        "extensions": []
+      },
+      "evaluation_status": {
+        "status": "unverified",
+        "suite_id": null,
+        "evidence_ref": null,
+        "evaluated_at": null,
+        "valid_until": null
+      },
+      "approved_routes": [],
+      "policy_evidence_refs": [],
+      "credential_installation": "unknown",
+      "credential_evidence_ref": null,
+      "runtime_activation": "unknown",
+      "runtime_evidence_ref": null,
+      "production_admission": "unknown",
+      "production_evidence_ref": null,
+      "rollback_target": {
+        "registry_version": "1.0.0",
+        "engine_id": "ollama.mistral_7b",
+        "adapter_version": "legacy",
+        "evidence_ref": "migration/wp06/rollback"
+      },
+      "provenance": {
+        "source": "legacy_code_migration",
+        "source_ref": "app/cognitive/model_router/models.py",
+        "recorded_at": "2026-07-24T00:00:00Z"
+      },
+      "legacy_projection": {
+        "capability_matrix_order": 30,
+        "executor_adapter": null,
+        "product_alias": null
+      }
+    },
+    {
+      "engine_id": "ollama.qwen2.5-32b",
+      "provider_id": "ollama",
+      "model_id": "qwen2.5:32b",
+      "variant": "qwen2.5:32b",
+      "family": "qwen",
+      "adapter_version": "legacy",
+      "owner_authorization": "legacy_unverified",
+      "enabled": true,
+      "deployment_mode": "local",
+      "regions": [
+        "local"
+      ],
+      "data_egress": false,
+      "capabilities": {
+        "context_window": 32768,
+        "modalities": [
+          "text"
+        ],
+        "structured_output": false,
+        "tool_calling": false,
+        "function_calling": false,
+        "native_state": false,
+        "prompt_cache": false,
+        "semantic_streaming": true,
+        "cancellation": false,
+        "retry": false,
+        "usage_accounting": false,
+        "cost_profile": "local_unmetered",
+        "extensions": []
+      },
+      "evaluation_status": {
+        "status": "unverified",
+        "suite_id": null,
+        "evidence_ref": null,
+        "evaluated_at": null,
+        "valid_until": null
+      },
+      "approved_routes": [],
+      "policy_evidence_refs": [],
+      "credential_installation": "unknown",
+      "credential_evidence_ref": null,
+      "runtime_activation": "unknown",
+      "runtime_evidence_ref": null,
+      "production_admission": "unknown",
+      "production_evidence_ref": null,
+      "rollback_target": {
+        "registry_version": "1.0.0",
+        "engine_id": "ollama.qwen2.5-32b",
+        "adapter_version": "legacy",
+        "evidence_ref": "migration/wp06/rollback"
+      },
+      "provenance": {
+        "source": "legacy_code_migration",
+        "source_ref": "app/youtab_chat/model_registry.py",
+        "recorded_at": "2026-07-24T00:00:00Z"
+      },
+      "legacy_projection": {
+        "capability_matrix_order": null,
+        "executor_adapter": null,
+        "product_alias": "Eco v.01"
+      }
+    },
+    {
+      "engine_id": "ollama.qwen2.5-coder-14b",
+      "provider_id": "ollama",
+      "model_id": "qwen2.5-coder:14b",
+      "variant": "qwen2.5-coder:14b",
+      "family": "qwen",
+      "adapter_version": "legacy",
+      "owner_authorization": "legacy_unverified",
+      "enabled": true,
+      "deployment_mode": "local",
+      "regions": [
+        "local"
+      ],
+      "data_egress": false,
+      "capabilities": {
+        "context_window": 32768,
+        "modalities": [
+          "text"
+        ],
+        "structured_output": false,
+        "tool_calling": false,
+        "function_calling": false,
+        "native_state": false,
+        "prompt_cache": false,
+        "semantic_streaming": true,
+        "cancellation": false,
+        "retry": false,
+        "usage_accounting": false,
+        "cost_profile": "local_unmetered",
+        "extensions": []
+      },
+      "evaluation_status": {
+        "status": "unverified",
+        "suite_id": null,
+        "evidence_ref": null,
+        "evaluated_at": null,
+        "valid_until": null
+      },
+      "approved_routes": [],
+      "policy_evidence_refs": [],
+      "credential_installation": "unknown",
+      "credential_evidence_ref": null,
+      "runtime_activation": "unknown",
+      "runtime_evidence_ref": null,
+      "production_admission": "unknown",
+      "production_evidence_ref": null,
+      "rollback_target": {
+        "registry_version": "1.0.0",
+        "engine_id": "ollama.qwen2.5-coder-14b",
+        "adapter_version": "legacy",
+        "evidence_ref": "migration/wp06/rollback"
+      },
+      "provenance": {
+        "source": "legacy_code_migration",
+        "source_ref": "app/youtab_chat/executors/registry.py",
+        "recorded_at": "2026-07-24T00:00:00Z"
+      },
+      "legacy_projection": {
+        "capability_matrix_order": null,
+        "executor_adapter": "ollama",
+        "product_alias": "Coder v.01"
+      }
+    },
+    {
+      "engine_id": "ollama.qwen2.5-coder-32b",
+      "provider_id": "ollama",
+      "model_id": "qwen2.5-coder:32b",
+      "variant": "qwen2.5-coder:32b",
+      "family": "qwen",
+      "adapter_version": "legacy",
+      "owner_authorization": "legacy_unverified",
+      "enabled": true,
+      "deployment_mode": "local",
+      "regions": [
+        "local"
+      ],
+      "data_egress": false,
+      "capabilities": {
+        "context_window": 32768,
+        "modalities": [
+          "text"
+        ],
+        "structured_output": false,
+        "tool_calling": false,
+        "function_calling": false,
+        "native_state": false,
+        "prompt_cache": false,
+        "semantic_streaming": true,
+        "cancellation": false,
+        "retry": false,
+        "usage_accounting": false,
+        "cost_profile": "local_unmetered",
+        "extensions": []
+      },
+      "evaluation_status": {
+        "status": "unverified",
+        "suite_id": null,
+        "evidence_ref": null,
+        "evaluated_at": null,
+        "valid_until": null
+      },
+      "approved_routes": [],
+      "policy_evidence_refs": [],
+      "credential_installation": "unknown",
+      "credential_evidence_ref": null,
+      "runtime_activation": "unknown",
+      "runtime_evidence_ref": null,
+      "production_admission": "unknown",
+      "production_evidence_ref": null,
+      "rollback_target": {
+        "registry_version": "1.0.0",
+        "engine_id": "ollama.qwen2.5-coder-32b",
+        "adapter_version": "legacy",
+        "evidence_ref": "migration/wp06/rollback"
+      },
+      "provenance": {
+        "source": "legacy_code_migration",
+        "source_ref": "app/youtab_chat/model_registry.py",
+        "recorded_at": "2026-07-24T00:00:00Z"
+      },
+      "legacy_projection": {
+        "capability_matrix_order": null,
+        "executor_adapter": null,
+        "product_alias": "Coder v.01"
+      }
+    },
+    {
+      "engine_id": "ollama.qwen3-30b-a3b",
+      "provider_id": "ollama",
+      "model_id": "qwen3:30b-a3b",
+      "variant": "qwen3:30b-a3b",
+      "family": "qwen",
+      "adapter_version": "legacy",
+      "owner_authorization": "legacy_unverified",
+      "enabled": true,
+      "deployment_mode": "local",
+      "regions": [
+        "local"
+      ],
+      "data_egress": false,
+      "capabilities": {
+        "context_window": 32768,
+        "modalities": [
+          "text"
+        ],
+        "structured_output": false,
+        "tool_calling": false,
+        "function_calling": false,
+        "native_state": false,
+        "prompt_cache": false,
+        "semantic_streaming": true,
+        "cancellation": false,
+        "retry": false,
+        "usage_accounting": false,
+        "cost_profile": "local_unmetered",
+        "extensions": []
+      },
+      "evaluation_status": {
+        "status": "unverified",
+        "suite_id": null,
+        "evidence_ref": null,
+        "evaluated_at": null,
+        "valid_until": null
+      },
+      "approved_routes": [],
+      "policy_evidence_refs": [],
+      "credential_installation": "unknown",
+      "credential_evidence_ref": null,
+      "runtime_activation": "unknown",
+      "runtime_evidence_ref": null,
+      "production_admission": "unknown",
+      "production_evidence_ref": null,
+      "rollback_target": {
+        "registry_version": "1.0.0",
+        "engine_id": "ollama.qwen3-30b-a3b",
+        "adapter_version": "legacy",
+        "evidence_ref": "migration/wp06/rollback"
+      },
+      "provenance": {
+        "source": "legacy_code_migration",
+        "source_ref": "app/youtab_chat/model_registry.py",
+        "recorded_at": "2026-07-24T00:00:00Z"
+      },
+      "legacy_projection": {
+        "capability_matrix_order": null,
+        "executor_adapter": null,
+        "product_alias": "Eco v.01"
+      }
+    },
+    {
+      "engine_id": "ollama.qwen3-coder-14b",
+      "provider_id": "ollama",
+      "model_id": "qwen3-coder:14b",
+      "variant": "qwen3-coder:14b",
+      "family": "qwen_coder",
+      "adapter_version": "legacy",
+      "owner_authorization": "legacy_unverified",
+      "enabled": true,
+      "deployment_mode": "local",
+      "regions": [
+        "local"
+      ],
+      "data_egress": false,
+      "capabilities": {
+        "context_window": 32768,
+        "modalities": [
+          "text"
+        ],
+        "structured_output": false,
+        "tool_calling": false,
+        "function_calling": false,
+        "native_state": false,
+        "prompt_cache": false,
+        "semantic_streaming": true,
+        "cancellation": false,
+        "retry": false,
+        "usage_accounting": false,
+        "cost_profile": "local_unmetered",
+        "extensions": []
+      },
+      "evaluation_status": {
+        "status": "unverified",
+        "suite_id": null,
+        "evidence_ref": null,
+        "evaluated_at": null,
+        "valid_until": null
+      },
+      "approved_routes": [],
+      "policy_evidence_refs": [],
+      "credential_installation": "unknown",
+      "credential_evidence_ref": null,
+      "runtime_activation": "unknown",
+      "runtime_evidence_ref": null,
+      "production_admission": "unknown",
+      "production_evidence_ref": null,
+      "rollback_target": {
+        "registry_version": "1.0.0",
+        "engine_id": "ollama.qwen3-coder-14b",
+        "adapter_version": "legacy",
+        "evidence_ref": "migration/wp06/rollback"
+      },
+      "provenance": {
+        "source": "legacy_code_migration",
+        "source_ref": "app/youtab_chat/model_registry.py",
+        "recorded_at": "2026-07-24T00:00:00Z"
+      },
+      "legacy_projection": {
+        "capability_matrix_order": null,
+        "executor_adapter": null,
+        "product_alias": "Coder v.01"
+      }
+    },
+    {
+      "engine_id": "ollama.qwen3-coder-30b",
+      "provider_id": "ollama",
+      "model_id": "qwen3-coder:30b",
+      "variant": "qwen3-coder:30b",
+      "family": "qwen_coder",
+      "adapter_version": "legacy",
+      "owner_authorization": "legacy_unverified",
+      "enabled": true,
+      "deployment_mode": "local",
+      "regions": [
+        "local"
+      ],
+      "data_egress": false,
+      "capabilities": {
+        "context_window": 32768,
+        "modalities": [
+          "text"
+        ],
+        "structured_output": false,
+        "tool_calling": false,
+        "function_calling": false,
+        "native_state": false,
+        "prompt_cache": false,
+        "semantic_streaming": true,
+        "cancellation": false,
+        "retry": false,
+        "usage_accounting": false,
+        "cost_profile": "local_unmetered",
+        "extensions": []
+      },
+      "evaluation_status": {
+        "status": "unverified",
+        "suite_id": null,
+        "evidence_ref": null,
+        "evaluated_at": null,
+        "valid_until": null
+      },
+      "approved_routes": [],
+      "policy_evidence_refs": [],
+      "credential_installation": "unknown",
+      "credential_evidence_ref": null,
+      "runtime_activation": "unknown",
+      "runtime_evidence_ref": null,
+      "production_admission": "unknown",
+      "production_evidence_ref": null,
+      "rollback_target": {
+        "registry_version": "1.0.0",
+        "engine_id": "ollama.qwen3-coder-30b",
+        "adapter_version": "legacy",
+        "evidence_ref": "migration/wp06/rollback"
+      },
+      "provenance": {
+        "source": "legacy_code_migration",
+        "source_ref": "app/youtab_chat/model_registry.py",
+        "recorded_at": "2026-07-24T00:00:00Z"
+      },
+      "legacy_projection": {
+        "capability_matrix_order": null,
+        "executor_adapter": null,
+        "product_alias": "Coder v.01"
+      }
+    },
+    {
+      "engine_id": "ollama.qwen3_5_9b",
+      "provider_id": "ollama",
+      "model_id": "qwen3.5:9b",
+      "variant": "qwen3.5:9b",
+      "family": "qwen",
+      "adapter_version": "legacy",
+      "owner_authorization": "legacy_unverified",
+      "enabled": true,
+      "deployment_mode": "local",
+      "regions": [
+        "local"
+      ],
+      "data_egress": false,
+      "capabilities": {
+        "context_window": 32768,
+        "modalities": [
+          "text"
+        ],
+        "structured_output": true,
+        "tool_calling": true,
+        "function_calling": false,
+        "native_state": false,
+        "prompt_cache": false,
+        "semantic_streaming": true,
+        "cancellation": false,
+        "retry": false,
+        "usage_accounting": false,
+        "cost_profile": "local_unmetered",
+        "extensions": []
+      },
+      "evaluation_status": {
+        "status": "unverified",
+        "suite_id": null,
+        "evidence_ref": null,
+        "evaluated_at": null,
+        "valid_until": null
+      },
+      "approved_routes": [],
+      "policy_evidence_refs": [
+        "docs/architecture/simorgh/zero-llm-first/evidence/P2-tool-calling-20261023/tool-calling-evidence.json",
+        "docs/architecture/simorgh/zero-llm-first/evidence/P09.5/customer-pilot-20261013/r4-07-presentation/structured-capability-probe.json"
+      ],
+      "credential_installation": "unknown",
+      "credential_evidence_ref": null,
+      "runtime_activation": "unknown",
+      "runtime_evidence_ref": null,
+      "production_admission": "unknown",
+      "production_evidence_ref": null,
+      "rollback_target": {
+        "registry_version": "1.0.0",
+        "engine_id": "ollama.qwen3_5_9b",
+        "adapter_version": "legacy",
+        "evidence_ref": "migration/wp06/rollback"
+      },
+      "provenance": {
+        "source": "owner_control_plane",
+        "source_ref": "docs/architecture/simorgh/zero-llm-first/evidence/P2-tool-calling-20261023/tool-calling-evidence.json",
+        "recorded_at": "2026-10-23T00:00:00Z"
+      },
+      "legacy_projection": {
+        "capability_matrix_order": 0,
+        "executor_adapter": "ollama",
+        "product_alias": "Eco v.01"
+      }
+    },
+    {
+      "engine_id": "ollama.qwen_coder_7b",
+      "provider_id": "ollama",
+      "model_id": "qwen_coder_7b",
+      "variant": "qwen_coder_7b",
+      "family": "qwen_coder",
+      "adapter_version": "legacy",
+      "owner_authorization": "legacy_unverified",
+      "enabled": true,
+      "deployment_mode": "local",
+      "regions": [
+        "local"
+      ],
+      "data_egress": false,
+      "capabilities": {
+        "context_window": 32768,
+        "modalities": [
+          "text"
+        ],
+        "structured_output": false,
+        "tool_calling": true,
+        "function_calling": false,
+        "native_state": false,
+        "prompt_cache": false,
+        "semantic_streaming": true,
+        "cancellation": false,
+        "retry": false,
+        "usage_accounting": false,
+        "cost_profile": "local_unmetered",
+        "extensions": []
+      },
+      "evaluation_status": {
+        "status": "unverified",
+        "suite_id": null,
+        "evidence_ref": null,
+        "evaluated_at": null,
+        "valid_until": null
+      },
+      "approved_routes": [],
+      "policy_evidence_refs": [],
+      "credential_installation": "unknown",
+      "credential_evidence_ref": null,
+      "runtime_activation": "unknown",
+      "runtime_evidence_ref": null,
+      "production_admission": "unknown",
+      "production_evidence_ref": null,
+      "rollback_target": {
+        "registry_version": "1.0.0",
+        "engine_id": "ollama.qwen_coder_7b",
+        "adapter_version": "legacy",
+        "evidence_ref": "migration/wp06/rollback"
+      },
+      "provenance": {
+        "source": "legacy_code_migration",
+        "source_ref": "app/cognitive/model_router/models.py",
+        "recorded_at": "2026-07-24T00:00:00Z"
+      },
+      "legacy_projection": {
+        "capability_matrix_order": 20,
+        "executor_adapter": null,
+        "product_alias": null
+      }
+    },
+    {
+      "engine_id": "openai.gpt_4o",
+      "provider_id": "openai",
+      "model_id": "gpt-4o",
+      "variant": "gpt-4o",
+      "family": "openai",
+      "adapter_version": "legacy",
+      "owner_authorization": "legacy_unverified",
+      "enabled": true,
+      "deployment_mode": "cloud",
+      "regions": [
+        "provider_managed"
+      ],
+      "data_egress": true,
+      "capabilities": {
+        "context_window": 128000,
+        "modalities": [
+          "text",
+          "image"
+        ],
+        "structured_output": false,
+        "tool_calling": true,
+        "function_calling": true,
+        "native_state": false,
+        "prompt_cache": false,
+        "semantic_streaming": true,
+        "cancellation": false,
+        "retry": false,
+        "usage_accounting": false,
+        "cost_profile": "provider_metered",
+        "extensions": []
+      },
+      "evaluation_status": {
+        "status": "unverified",
+        "suite_id": null,
+        "evidence_ref": null,
+        "evaluated_at": null,
+        "valid_until": null
+      },
+      "approved_routes": [],
+      "policy_evidence_refs": [],
+      "credential_installation": "unknown",
+      "credential_evidence_ref": null,
+      "runtime_activation": "unknown",
+      "runtime_evidence_ref": null,
+      "production_admission": "unknown",
+      "production_evidence_ref": null,
+      "rollback_target": {
+        "registry_version": "1.0.0",
+        "engine_id": "openai.gpt_4o",
+        "adapter_version": "legacy",
+        "evidence_ref": "migration/wp06/rollback"
+      },
+      "provenance": {
+        "source": "legacy_code_migration",
+        "source_ref": "app/cognitive/model_router/models.py",
+        "recorded_at": "2026-07-24T00:00:00Z"
+      },
+      "legacy_projection": {
+        "capability_matrix_order": 60,
+        "executor_adapter": "openai_compat",
+        "product_alias": "Homa"
+      }
+    },
+    {
+      "engine_id": "openai.gpt_4o_mini",
+      "provider_id": "openai",
+      "model_id": "gpt_4o_mini",
+      "variant": "gpt_4o_mini",
+      "family": "openai",
+      "adapter_version": "legacy",
+      "owner_authorization": "legacy_unverified",
+      "enabled": true,
+      "deployment_mode": "cloud",
+      "regions": [
+        "provider_managed"
+      ],
+      "data_egress": true,
+      "capabilities": {
+        "context_window": 128000,
+        "modalities": [
+          "text"
+        ],
+        "structured_output": false,
+        "tool_calling": true,
+        "function_calling": true,
+        "native_state": false,
+        "prompt_cache": false,
+        "semantic_streaming": true,
+        "cancellation": false,
+        "retry": false,
+        "usage_accounting": false,
+        "cost_profile": "provider_metered",
+        "extensions": []
+      },
+      "evaluation_status": {
+        "status": "unverified",
+        "suite_id": null,
+        "evidence_ref": null,
+        "evaluated_at": null,
+        "valid_until": null
+      },
+      "approved_routes": [],
+      "policy_evidence_refs": [],
+      "credential_installation": "unknown",
+      "credential_evidence_ref": null,
+      "runtime_activation": "unknown",
+      "runtime_evidence_ref": null,
+      "production_admission": "unknown",
+      "production_evidence_ref": null,
+      "rollback_target": {
+        "registry_version": "1.0.0",
+        "engine_id": "openai.gpt_4o_mini",
+        "adapter_version": "legacy",
+        "evidence_ref": "migration/wp06/rollback"
+      },
+      "provenance": {
+        "source": "legacy_code_migration",
+        "source_ref": "app/cognitive/model_router/models.py",
+        "recorded_at": "2026-07-24T00:00:00Z"
+      },
+      "legacy_projection": {
+        "capability_matrix_order": 70,
+        "executor_adapter": null,
+        "product_alias": null
+      }
+    },
+    {
+      "engine_id": "vllm.llama3_70b",
+      "provider_id": "vllm",
+      "model_id": "llama3_70b",
+      "variant": "llama3_70b",
+      "family": "llama",
+      "adapter_version": "legacy",
+      "owner_authorization": "legacy_unverified",
+      "enabled": true,
+      "deployment_mode": "local",
+      "regions": [
+        "local"
+      ],
+      "data_egress": false,
+      "capabilities": {
+        "context_window": 131072,
+        "modalities": [
+          "text"
+        ],
+        "structured_output": false,
+        "tool_calling": true,
+        "function_calling": false,
+        "native_state": false,
+        "prompt_cache": false,
+        "semantic_streaming": true,
+        "cancellation": false,
+        "retry": false,
+        "usage_accounting": false,
+        "cost_profile": "local_unmetered",
+        "extensions": []
+      },
+      "evaluation_status": {
+        "status": "unverified",
+        "suite_id": null,
+        "evidence_ref": null,
+        "evaluated_at": null,
+        "valid_until": null
+      },
+      "approved_routes": [],
+      "policy_evidence_refs": [],
+      "credential_installation": "unknown",
+      "credential_evidence_ref": null,
+      "runtime_activation": "unknown",
+      "runtime_evidence_ref": null,
+      "production_admission": "unknown",
+      "production_evidence_ref": null,
+      "rollback_target": {
+        "registry_version": "1.0.0",
+        "engine_id": "vllm.llama3_70b",
+        "adapter_version": "legacy",
+        "evidence_ref": "migration/wp06/rollback"
+      },
+      "provenance": {
+        "source": "legacy_code_migration",
+        "source_ref": "app/cognitive/model_router/models.py",
+        "recorded_at": "2026-07-24T00:00:00Z"
+      },
+      "legacy_projection": {
+        "capability_matrix_order": 40,
+        "executor_adapter": null,
+        "product_alias": null
+      }
+    },
+    {
+      "engine_id": "vllm.qwen3-30b-a3b",
+      "provider_id": "vllm",
+      "model_id": "qwen3:30b-a3b",
+      "variant": "qwen3:30b-a3b",
+      "family": "qwen",
+      "adapter_version": "legacy",
+      "owner_authorization": "legacy_unverified",
+      "enabled": true,
+      "deployment_mode": "local",
+      "regions": [
+        "local"
+      ],
+      "data_egress": false,
+      "capabilities": {
+        "context_window": 32768,
+        "modalities": [
+          "text"
+        ],
+        "structured_output": false,
+        "tool_calling": false,
+        "function_calling": false,
+        "native_state": false,
+        "prompt_cache": false,
+        "semantic_streaming": true,
+        "cancellation": false,
+        "retry": false,
+        "usage_accounting": false,
+        "cost_profile": "local_unmetered",
+        "extensions": []
+      },
+      "evaluation_status": {
+        "status": "unverified",
+        "suite_id": null,
+        "evidence_ref": null,
+        "evaluated_at": null,
+        "valid_until": null
+      },
+      "approved_routes": [],
+      "policy_evidence_refs": [],
+      "credential_installation": "unknown",
+      "credential_evidence_ref": null,
+      "runtime_activation": "unknown",
+      "runtime_evidence_ref": null,
+      "production_admission": "unknown",
+      "production_evidence_ref": null,
+      "rollback_target": {
+        "registry_version": "1.0.0",
+        "engine_id": "vllm.qwen3-30b-a3b",
+        "adapter_version": "legacy",
+        "evidence_ref": "migration/wp06/rollback"
+      },
+      "provenance": {
+        "source": "legacy_code_migration",
+        "source_ref": "app/youtab_chat/model_registry.py",
+        "recorded_at": "2026-07-24T00:00:00Z"
+      },
+      "legacy_projection": {
+        "capability_matrix_order": null,
+        "executor_adapter": null,
+        "product_alias": "Eco v.01"
+      }
+    },
+    {
+      "engine_id": "vllm.qwen3-coder-30b",
+      "provider_id": "vllm",
+      "model_id": "qwen3-coder:30b",
+      "variant": "qwen3-coder:30b",
+      "family": "qwen_coder",
+      "adapter_version": "legacy",
+      "owner_authorization": "legacy_unverified",
+      "enabled": true,
+      "deployment_mode": "local",
+      "regions": [
+        "local"
+      ],
+      "data_egress": false,
+      "capabilities": {
+        "context_window": 32768,
+        "modalities": [
+          "text"
+        ],
+        "structured_output": false,
+        "tool_calling": false,
+        "function_calling": false,
+        "native_state": false,
+        "prompt_cache": false,
+        "semantic_streaming": true,
+        "cancellation": false,
+        "retry": false,
+        "usage_accounting": false,
+        "cost_profile": "local_unmetered",
+        "extensions": []
+      },
+      "evaluation_status": {
+        "status": "unverified",
+        "suite_id": null,
+        "evidence_ref": null,
+        "evaluated_at": null,
+        "valid_until": null
+      },
+      "approved_routes": [],
+      "policy_evidence_refs": [],
+      "credential_installation": "unknown",
+      "credential_evidence_ref": null,
+      "runtime_activation": "unknown",
+      "runtime_evidence_ref": null,
+      "production_admission": "unknown",
+      "production_evidence_ref": null,
+      "rollback_target": {
+        "registry_version": "1.0.0",
+        "engine_id": "vllm.qwen3-coder-30b",
+        "adapter_version": "legacy",
+        "evidence_ref": "migration/wp06/rollback"
+      },
+      "provenance": {
+        "source": "legacy_code_migration",
+        "source_ref": "app/youtab_chat/model_registry.py",
+        "recorded_at": "2026-07-24T00:00:00Z"
+      },
+      "legacy_projection": {
+        "capability_matrix_order": null,
+        "executor_adapter": null,
+        "product_alias": "Coder v.01"
+      }
+    },
+    {
+      "engine_id": "vllm.qwen_coder_7b",
+      "provider_id": "vllm",
+      "model_id": "qwen_coder_7b",
+      "variant": "qwen_coder_7b",
+      "family": "qwen_coder",
+      "adapter_version": "legacy",
+      "owner_authorization": "legacy_unverified",
+      "enabled": true,
+      "deployment_mode": "local",
+      "regions": [
+        "local"
+      ],
+      "data_egress": false,
+      "capabilities": {
+        "context_window": 32768,
+        "modalities": [
+          "text"
+        ],
+        "structured_output": false,
+        "tool_calling": true,
+        "function_calling": false,
+        "native_state": false,
+        "prompt_cache": false,
+        "semantic_streaming": true,
+        "cancellation": false,
+        "retry": false,
+        "usage_accounting": false,
+        "cost_profile": "local_unmetered",
+        "extensions": []
+      },
+      "evaluation_status": {
+        "status": "unverified",
+        "suite_id": null,
+        "evidence_ref": null,
+        "evaluated_at": null,
+        "valid_until": null
+      },
+      "approved_routes": [],
+      "policy_evidence_refs": [],
+      "credential_installation": "unknown",
+      "credential_evidence_ref": null,
+      "runtime_activation": "unknown",
+      "runtime_evidence_ref": null,
+      "production_admission": "unknown",
+      "production_evidence_ref": null,
+      "rollback_target": {
+        "registry_version": "1.0.0",
+        "engine_id": "vllm.qwen_coder_7b",
+        "adapter_version": "legacy",
+        "evidence_ref": "migration/wp06/rollback"
+      },
+      "provenance": {
+        "source": "legacy_code_migration",
+        "source_ref": "app/cognitive/model_router/models.py",
+        "recorded_at": "2026-07-24T00:00:00Z"
+      },
+      "legacy_projection": {
+        "capability_matrix_order": 50,
+        "executor_adapter": null,
+        "product_alias": null
+      }
+    },
+    {
+      "engine_id": "youtab.youtab_1_v0",
+      "provider_id": "youtab",
+      "model_id": "youtab_1_v0",
+      "variant": "youtab_1_v0",
+      "family": "youtab_1",
+      "adapter_version": "legacy",
+      "owner_authorization": "legacy_unverified",
+      "enabled": true,
+      "deployment_mode": "local",
+      "regions": [
+        "local"
+      ],
+      "data_egress": false,
+      "capabilities": {
+        "context_window": 0,
+        "modalities": [
+          "text"
+        ],
+        "structured_output": false,
+        "tool_calling": false,
+        "function_calling": false,
+        "native_state": false,
+        "prompt_cache": false,
+        "semantic_streaming": false,
+        "cancellation": false,
+        "retry": false,
+        "usage_accounting": false,
+        "cost_profile": "not_recorded",
+        "extensions": []
+      },
+      "evaluation_status": {
+        "status": "unverified",
+        "suite_id": null,
+        "evidence_ref": null,
+        "evaluated_at": null,
+        "valid_until": null
+      },
+      "approved_routes": [],
+      "policy_evidence_refs": [],
+      "credential_installation": "unknown",
+      "credential_evidence_ref": null,
+      "runtime_activation": "unknown",
+      "runtime_evidence_ref": null,
+      "production_admission": "unknown",
+      "production_evidence_ref": null,
+      "rollback_target": {
+        "registry_version": "1.0.0",
+        "engine_id": "youtab.youtab_1_v0",
+        "adapter_version": "legacy",
+        "evidence_ref": "migration/wp06/rollback"
+      },
+      "provenance": {
+        "source": "legacy_code_migration",
+        "source_ref": "app/cognitive/model_router/models.py",
+        "recorded_at": "2026-07-24T00:00:00Z"
+      },
+      "legacy_projection": {
+        "capability_matrix_order": 110,
+        "executor_adapter": null,
+        "product_alias": null
+      }
+    }
+  ]
+}

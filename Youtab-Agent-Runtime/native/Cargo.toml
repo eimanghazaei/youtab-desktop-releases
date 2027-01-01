@@ -1,0 +1,24 @@
+[package]
+name = "desktop-runtime-guard"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[[bin]]
+name = "desktop-runtime-guard"
+path = "runtime_guard.rs"
+
+[dependencies]
+sha2 = "=0.10.9"
+notify = { version = "=9.0.1", default-features = false }
+win32job = "=2.1.0"
+winsafe = { version = "=0.0.29", features = ["shell"] }
+
+[[bin]]
+name = "stage"
+path = "stage.rs"
+
+# Link only the Windows API calls used by the two command-line helpers.
+[profile.release]
+lto = true
+codegen-units = 1
